@@ -75,6 +75,16 @@ def montar(dados_dir):
         for campo, chave in (("desc", "desc"), ("uso", "uso"), ("selo", "badge")):
             if txt(p.get(campo), 600):
                 it[chave] = txt(p.get(campo), 600)
+        extras = []
+        for n in (1, 2, 3):
+            url = (fotos.get(f"{pid}_extra{n}") or {}).get("dataUrl")
+            b = jpeg(url)
+            if b:
+                imagens[f"{pid}-extra-{n}.jpg"] = b
+                extras.append(f"img/{pid}-extra-{n}.jpg")
+                h.update(url.encode())
+        if extras:
+            it["extras"] = extras
         if p.get("disp") in ("breve", "esgotado"):
             it["disp"] = p["disp"]
         for tipo, suf in (("foto", ""), ("ficha", "-ficha")):
