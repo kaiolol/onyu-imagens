@@ -389,6 +389,7 @@ main:focus{outline:0}
   .collage img{width:28%}
   .ph{width:min(64%,250px);margin-right:16px}
   .slide.photo{min-height:420px;align-content:end}
+  .slide.photo:not(.claro){background:var(--imgm,var(--img)) center/cover no-repeat}
   .slide.photo.claro{align-content:start;min-height:580px;background:var(--imgm,var(--img)) center bottom/cover no-repeat #fbe9ec}
   .bubble{width:110px;height:110px}
   .bubble svg{width:54px;height:54px}
@@ -659,6 +660,7 @@ const PAGAMENTOS = ["A combinar","Pix","Cartão"];
 /* ===== CONTEÚDO EDITÁVEL (o painel do catálogo substitui este bloco) ===== */
 /*@@CONTEUDO@@*/
 const BANNERS_TXT = [{"eyebrow": "Seu cuidado. Seu ritual.", "titulo": "Skincare coreano direto no seu WhatsApp", "texto": "Escolha seus produtos, monte o pedido e finalize com a gente. O frete é calculado pelo seu CEP.", "botao": "Escolher produtos", "destino": "produtos"}, {"eyebrow": "Monte do seu jeito", "titulo": "Sua rotina completa em um único pedido", "texto": "Do tônico ao creme para os olhos: escolha cada etapa ou leve o kit pronto.", "botao": "Ver kits e rotina", "destino": "kits"}, {"eyebrow": "Atendimento personalizado", "titulo": "Conte da sua pele, a gente indica", "texto": "Escolha o seu tipo de pele e receba uma sugestão de rotina pelo WhatsApp.", "botao": "Escolher meu tipo de pele", "destino": "pele"}];
+const BANNERS_UP = [null, null, null];
 const SOBRE = {"titulo": "Sobre a K-beauty", "texto": ["A K-beauty é uma loja de skincare coreano em Goiânia, GO. Escolhemos os produtos com cuidado e atendemos você de perto, pelo WhatsApp, do primeiro pedido ao rastreio.", "Conte sobre a sua pele e a gente indica uma rotina. Se tiver dúvida sobre como usar um produto, é só perguntar."], "foto": "", "pilares": [{"t": "Curadoria", "d": "Produtos de skincare coreano escolhidos com cuidado."}, {"t": "Atendimento próximo", "d": "Dicas de uso e sugestão de rotina para o seu tipo de pele."}, {"t": "Pedido simples", "d": "Você escolhe no site e finaliza direto no WhatsApp."}]};
 const KITS = [{"id": "kit-rotina", "nome": "Kit rotina de cuidados", "desc": "Pads, booster e creme para os olhos no mesmo pedido.", "itens": ["medicube-zero-pore-pad", "celimax-retinal-shot-booster", "numbuzin-no9"]}];
 const FAQ = [{"p": "Como faço um pedido?", "r": "Escolha os produtos, toque em Adicionar, informe seu nome e envie. O pedido chega pronto no nosso WhatsApp e confirmamos tudo com você."}, {"p": "Quais são as formas de pagamento?", "r": "As formas de pagamento e o valor final do pedido são combinados direto na conversa pelo WhatsApp."}, {"p": "Como funciona a entrega?", "r": "Enviamos pelos Correios, por transportadora ou por entrega de moto (aplicativo) em Goiânia, conforme o seu endereço. Postamos ou despachamos em até 2 dias úteis depois da confirmação do pagamento. O frete é calculado pelo seu CEP e informado antes de você fechar o pedido.", "l": "envio"}, {"p": "Posso trocar ou devolver?", "r": "Em até 7 dias depois de receber, você pode desistir da compra sem dar explicação. Produto com defeito, vencido, danificado ou diferente do pedido também é trocado ou reembolsado.", "l": "troca"}, {"p": "Não sei qual é o meu tipo de pele. E agora?", "r": "Sem problema. Use o guia de pele aqui no site e conte para a gente: indicamos uma rotina para você."}, {"p": "Posso usar produtos com retinol ou ácidos?", "r": "Esses produtos pedem cuidado. Siga o modo de uso de cada um e proteja a pele do sol durante o dia. Em caso de pele sensível, gravidez, amamentação ou dúvida, converse com a gente e com o seu dermatologista antes de usar."}];
@@ -835,8 +837,10 @@ function renderBannerText(){
 }
 function renderBanners(){
   const slides = [...$("slides").children];
-  BANNERS.forEach((b,i)=>{
+  BANNERS.forEach((b0,i)=>{
     const el = slides[i]; if(!el) return;
+    const up = (typeof BANNERS_UP!=="undefined" && BANNERS_UP[i]) || null;
+    const b = up ? {foto:up.foto, fotoM:up.fotoM||""} : b0;
     if(b.foto){ el.classList.add("photo"); if(b.claro) el.classList.add("claro"); el.style.setProperty("--img",`url("${b.foto}")`); if(b.fotoM) el.style.setProperty("--imgm",`url("${b.fotoM}")`); return; }
     const alvo = i===0?$("viz1"):i===2?$("viz3"):null; if(!alvo) return;
     const p = PRODUTOS.find(x=>x.id===b.produto && x.foto) || PRODUTOS.filter(x=>x.foto)[i===0?0:1];

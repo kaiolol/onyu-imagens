@@ -124,8 +124,28 @@ def montar(dados_dir):
         for r in (cont.get("avaliacoes") or [])[:30]:
             if isinstance(r, dict) and txt(r.get("texto"), 600) and txt(r.get("nome"), 80):
                 avals.append({"titulo": txt(r.get("titulo"), 100), "texto": txt(r.get("texto"), 600), "nome": txt(r.get("nome"), 80)})
+        ups = [None, None, None]
+        for i in (1, 2, 3):
+            d = jpeg((fotos.get(f"site_banner{i}") or {}).get("dataUrl"))
+            if not d:
+                continue
+            imagens[f"banner-up-{i}.jpg"] = d
+            h.update(d)
+            e = {"foto": f"img/banner-up-{i}.jpg"}
+            m = jpeg((fotos.get(f"site_banner{i}m") or {}).get("dataUrl"))
+            if m:
+                imagens[f"banner-up-{i}-m.jpg"] = m
+                h.update(m)
+                e["fotoM"] = f"img/banner-up-{i}-m.jpg"
+            ups[i - 1] = e
+        sp = jpeg((fotos.get("site_sobre") or {}).get("dataUrl"))
+        if sp:
+            imagens["sobre.jpg"] = sp
+            h.update(sp)
+            sobre["foto"] = "img/sobre.jpg"
         bloco_cont = ("/*@@CONTEUDO@@*/\n"
                       "const BANNERS_TXT = " + js(banners) + ";\n"
+                      "const BANNERS_UP = " + js(ups) + ";\n"
                       "const SOBRE = " + js(sobre) + ";\n"
                       "const KITS = " + js(kits) + ";\n"
                       "const FAQ = " + js(faq) + ";\n"
