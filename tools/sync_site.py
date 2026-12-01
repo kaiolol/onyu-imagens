@@ -71,6 +71,8 @@ def montar(dados_dir):
         for campo, chave in (("desc", "desc"), ("uso", "uso"), ("selo", "badge")):
             if txt(p.get(campo), 600):
                 it[chave] = txt(p.get(campo), 600)
+        if p.get("disp") in ("breve", "esgotado"):
+            it["disp"] = p["disp"]
         for tipo, suf in (("foto", ""), ("ficha", "-ficha")):
             url = (fotos.get(f"{pid}_{tipo}") or {}).get("dataUrl")
             b = jpeg(url)

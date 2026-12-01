@@ -276,6 +276,29 @@ footer a:hover{opacity:1;text-decoration:underline}
 .label{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:600}
 
 
+/* disponibilidade, favoritos, ordenação e sugestões */
+.badge.b-breve,.badge.b-esgotado{background:#6f6366;color:#fff}
+.item.indisp .thumb img,.item.indisp .thumb svg{opacity:.5}
+.add.alt{display:block;text-align:center;text-decoration:none;background:none;color:var(--ink);border:2px solid var(--ink)}
+.add.alt:hover{background:var(--ink);color:var(--bg)}
+.pw{position:relative}
+.fav{position:absolute;top:10px;right:10px;width:42px;height:42px;border-radius:50%;border:0;background:rgba(255,255,255,.94);display:grid;place-items:center;z-index:2;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.15)}
+.fav svg{width:22px;height:22px;stroke:#c2476b;fill:none;stroke-width:2;stroke-linejoin:round}
+.fav[aria-pressed="true"] svg{fill:#c2476b}
+.tools{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:-6px 0 22px}
+.tools label{display:flex;align-items:center;gap:8px;font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;font-weight:600;color:var(--muted)}
+.tools select{border:2px solid var(--line);border-radius:999px;background:var(--bg);color:var(--ink);font:inherit;font-size:.88rem;letter-spacing:0;text-transform:none;padding:8px 14px;font-weight:500}
+.favbar{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;background:var(--blush);border-radius:var(--r);padding:14px 18px;margin-bottom:20px}
+.favbar p{margin:0;color:var(--muted);font-size:.92rem}
+.favbar .btn{padding:12px 20px}
+.sug{padding:12px 0 4px;border-top:1px solid var(--line)}
+.sug .row{display:grid;grid-template-columns:48px 1fr auto;gap:12px;align-items:center;padding-block:8px}
+.sug .row img,.sug .row i{width:48px;height:60px;object-fit:cover;border-radius:8px;display:block;background:var(--blush)}
+.sug .row b{font-weight:600;font-size:.9rem;line-height:1.25;display:block}
+.sug .row span{color:var(--muted);font-size:.82rem}
+.sug .row button{border:2px solid var(--ink);background:none;border-radius:999px;width:36px;height:36px;font-weight:700;font-size:1.1rem;line-height:1}
+.sug .row button:hover{background:var(--ink);color:var(--bg)}
+.kit .add[disabled]{opacity:.5;cursor:default}
 /* instagram */
 .igbox{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center;background:var(--blush);border-radius:24px;padding:36px}
 .igbox p{margin:0 0 18px;color:var(--muted)}
@@ -486,6 +509,11 @@ main:focus{outline:0}
         <div><span class="eyebrow">Skincare coreano</span><h2>Produtos</h2></div>
         <div class="tabs" id="chips" role="group" aria-label="Filtrar por categoria"></div>
       </div>
+      <div class="tools" id="tools" hidden>
+        <label>Ordenar por <select id="ordem" aria-label="Ordenar produtos"><option value="padrao">Padrão</option><option value="menor">Menor preço</option><option value="maior">Maior preço</option><option value="nome">Nome (A a Z)</option></select></label>
+        <label id="marcaWrap" hidden>Marca <select id="marcaSel" aria-label="Filtrar por marca"></select></label>
+      </div>
+      <div class="favbar" id="favBar" hidden><p id="favTxt"></p><a class="btn wa" id="favSend" href="#" target="_blank" rel="noopener">Enviar minha lista pelo WhatsApp</a></div>
       <div class="grid" id="grid"></div>
     </div>
   </section>
@@ -595,6 +623,7 @@ main:focus{outline:0}
 <aside class="drawer cart" id="drawer" hidden aria-label="Carrinho">
   <div class="drawer-head"><h2>Seu pedido</h2><button class="close" id="closeCart" aria-label="Fechar carrinho">✕</button></div>
   <div class="items" id="items"></div>
+  <div class="sug" id="sug" hidden></div>
   <div class="field"><label for="cliente">Seu nome</label><input id="cliente" autocomplete="name" placeholder="Como podemos te chamar?"></div>
   <div class="two">
     <div class="field"><label for="cep">CEP</label><input id="cep" inputmode="numeric" autocomplete="postal-code" maxlength="9" placeholder="00000-000"></div>
@@ -654,7 +683,7 @@ const POLITICAS = {
     {h:"Para que usamos", p:["Para atender e entregar o seu pedido, tirar dúvidas, combinar pagamento e frete, tratar de trocas e devoluções e cumprir obrigações legais. Só enviamos novidades e lançamentos se você pedir."]},
     {h:"Base legal", p:["Tratamos seus dados para realizar a compra que você pediu (execução de contrato e procedimentos preliminares), para cumprir obrigações legais, com o seu consentimento, quando for o caso, como no envio de novidades, e para proteger a loja e os clientes contra fraudes."]},
     {h:"Com quem compartilhamos", p:["Compartilhamos apenas o necessário: nome, telefone e endereço com os Correios, a transportadora ou o entregador de moto, para entregar o pedido; e os dados do pagamento com o meio de pagamento combinado na conversa. O WhatsApp, da Meta, é o canal em que conversamos, e tem as próprias regras de privacidade. Não vendemos os seus dados."]},
-    {h:"O que fica no seu aparelho", p:["O site guarda no seu navegador apenas o carrinho, para você não perder o que escolheu. Você pode apagar isso quando quiser, limpando os dados do navegador. O site não usa ferramentas de publicidade nem de análise de acesso inseridas pela loja. O serviço de hospedagem do site pode registrar dados técnicos de acesso."]},
+    {h:"O que fica no seu aparelho", p:["O site guarda no seu navegador apenas o carrinho e os produtos que você marcar como favoritos, para você não perder o que escolheu. Você pode apagar isso quando quiser, limpando os dados do navegador. O site não usa ferramentas de publicidade nem de análise de acesso inseridas pela loja. O serviço de hospedagem do site pode registrar dados técnicos de acesso."]},
     {h:"Por quanto tempo guardamos", p:["Guardamos os dados pelo tempo necessário para atender o pedido, cumprir obrigações legais e resolver eventuais trocas, devoluções ou reclamações. Depois, eliminamos ou tornamos os dados anônimos."]},
     {h:"Seus direitos", p:["Pela Lei Geral de Proteção de Dados (Lei 13.709/2018), você pode pedir: a confirmação de que tratamos seus dados; o acesso a eles; a correção de dados incorretos; a anonimização, o bloqueio ou a eliminação de dados desnecessários; a portabilidade; informações sobre com quem compartilhamos; e retirar o consentimento que tenha dado.","Para fazer um pedido desses, chame a gente no WhatsApp e informe o seu nome. Respondemos o mais rápido possível."]},
     {h:"Segurança", p:["Adotamos cuidados razoáveis para proteger seus dados, mas nenhum meio de comunicação é totalmente seguro. Por isso, não envie senhas nem dados completos de cartão pelo WhatsApp. Para pagar, usamos o meio combinado na conversa."]},
@@ -679,7 +708,7 @@ const BANNERS = [
    cor (fundo da foto), foto e ficha (imagens da pasta img/), desc (descrição) e uso (como usar). */
 /*@@PRODUTOS@@*/
 const PRODUTOS = [
-  {"id": "celimax-retinol-shot", "marca": "Celimax", "cat": "Séruns", "nome": "Retinol Shot – Sérum Firmador", "preco": null, "cor": "#f6e26e", "desc": "Sérum firmador e renovador da pele, com retinol 0,1%, complexo de 9 peptídeos e pantenol 1%.", "uso": "Aplique à noite, com a pele limpa e seca. Durante o dia, use protetor solar.", "foto": "img/celimax-retinol-shot.jpg", "ficha": "img/celimax-retinol-shot-ficha.jpg"},
+  {"id": "celimax-retinol-shot", "marca": "Celimax", "cat": "Séruns", "nome": "Retinol Shot – Sérum Firmador", "preco": null, "cor": "#f6e26e", "desc": "Sérum firmador e renovador da pele, com retinol 0,1%, complexo de 9 peptídeos e pantenol 1%.", "uso": "Aplique à noite, com a pele limpa e seca. Durante o dia, use protetor solar.", "disp": "breve", "foto": "img/celimax-retinol-shot.jpg", "ficha": "img/celimax-retinol-shot-ficha.jpg"},
   {"id": "numbuzin-no9", "marca": "Numbuzin", "cat": "Olhos", "nome": "Nº 9 NAD+ Retinol Volumetox Eye Cream", "tam": "10 ml", "preco": 129.9, "cor": "#a58bc9", "desc": "Creme para a área dos olhos com NAD+, retinol e 50 peptídeos.", "uso": "Aplique uma pequena quantidade na região dos olhos, de manhã e à noite, com leves batidinhas até a absorção.", "foto": "img/numbuzin-no9.jpg", "ficha": "img/numbuzin-no9-ficha.jpg"},
   {"id": "medicube-zero-pore-pad", "marca": "Medicube", "cat": "Tônicos", "nome": "Zero Pore Pad", "tam": "155 g · 70 pads", "preco": 149.9, "cor": "#f9f7f4", "desc": "Pads com AHA, BHA, pantenol, alantoína e hialuronato de sódio.", "foto": "img/medicube-zero-pore-pad.jpg", "ficha": "img/medicube-zero-pore-pad-ficha.jpg"},
   {"id": "celimax-retinal-shot-booster", "marca": "Celimax", "cat": "Séruns", "nome": "Retinal Shot – Tightening Booster", "tam": "15 ml", "preco": 139.9, "cor": "#ffffff", "desc": "Booster firmador com retinal 0,1%, pantenol 1% e Matrixyl 3000 3%.", "foto": "img/celimax-retinal-shot-booster.jpg"}
@@ -706,7 +735,14 @@ const INFO_CAT = {
 };
 
 const brl = n => n.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
-const preco = p => p.preco==null ? "Consulte o valor" : brl(p.preco);
+const preco = p => p.preco==null ? (p.disp==="breve"?"Em breve":p.disp==="esgotado"?"Esgotado":"Consulte o valor") : brl(p.preco);
+const ok = p => !p.disp;
+const dispTxt = p => p.disp==="breve"?"Em breve":p.disp==="esgotado"?"Esgotado":"";
+const avise = p => wa(`Olá! Quero ser avisada quando chegar: ${p.marca?p.marca+" ":""}${p.nome}${p.tam?" ("+p.tam+")":""}.`);
+let ordem = "padrao", marcaSel = "", favs = [];
+try{ favs = JSON.parse(localStorage.getItem("fav")||"[]"); if(!Array.isArray(favs)) favs=[]; }catch(e){ favs=[]; }
+const saveFav = () => { try{ localStorage.setItem("fav",JSON.stringify(favs)); }catch(e){} };
+const HEART = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.2-9.3C1.7 8 3.6 5 6.7 5c1.9 0 3.4 1 4.3 2.4h2C13.9 6 15.4 5 17.3 5c3.1 0 5 3 3.9 6.2-1.7 4.7-9.2 9.3-9.2 9.3z"/></svg>';
 const $ = id => document.getElementById(id);
 const wa = txt => `https://wa.me/${LOJA.whatsapp}?text=${encodeURIComponent(txt)}`;
 const esc = s => String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -724,20 +760,45 @@ const imagem = (p,s) => p.foto ? `<img src="${p.foto}" alt="${esc(p.nome)}" load
 
 /* ---------- vitrine ---------- */
 function renderChips(){
-  const cats = ["Todos", ...(PRODUTOS.some(p=>p.badge)?["Destaques"]:[]), ...CATS()];
-  $("chips").innerHTML = cats.map(c=>`<button class="tab" aria-pressed="${c===cat}" data-cat="${esc(c)}">${esc(c)}</button>`).join("");
+  const cats = ["Todos", ...(PRODUTOS.some(p=>p.badge)?["Destaques"]:[]), ...(favs.length?["Favoritos"]:[]), ...CATS()];
+  if(cat==="Favoritos" && !favs.length) cat="Todos";
+  $("chips").innerHTML = cats.map(c=>`<button class="tab" aria-pressed="${c===cat}" data-cat="${esc(c)}">${esc(c)}${c==="Favoritos"?" ("+favs.length+")":""}</button>`).join("");
+}
+function renderTools(){
+  const marcas = [...new Set(PRODUTOS.map(p=>p.marca).filter(Boolean))];
+  $("tools").hidden = PRODUTOS.length<3;
+  $("marcaWrap").hidden = marcas.length<2;
+  if(marcaSel && !marcas.includes(marcaSel)) marcaSel="";
+  $("marcaSel").innerHTML = `<option value="">Todas</option>`+marcas.map(m=>`<option value="${esc(m)}">${esc(m)}</option>`).join(""); $("marcaSel").value = marcaSel;
+}
+function ordenar(l){
+  const r=[...l];
+  if(ordem==="menor") r.sort((a,b)=>(a.preco??Infinity)-(b.preco??Infinity));
+  else if(ordem==="maior") r.sort((a,b)=>(b.preco??-1)-(a.preco??-1));
+  else if(ordem==="nome") r.sort((a,b)=>a.nome.localeCompare(b.nome,"pt-BR"));
+  return r;
 }
 function renderGrid(){
   const q = busca.trim().toLowerCase();
-  const lista = PRODUTOS.filter(p => (cat==="Todos"||(cat==="Destaques"?!!p.badge:p.cat===cat)) && (!q || (p.nome+" "+(p.marca||"")).toLowerCase().includes(q)));
-  $("grid").innerHTML = lista.length ? lista.map(p=>`
-    <article class="item">
-      <button class="thumb" data-open="${esc(p.id)}" style="background:${esc(p.cor)}66" aria-label="Ver detalhes de ${esc(p.nome)}">${imagem(p,170)}${p.badge?`<span class="badge b-${slug(p.badge)}">${esc(p.badge)}</span>`:""}</button>
+  const porCat = p => cat==="Todos" || (cat==="Destaques"?!!p.badge:cat==="Favoritos"?favs.includes(p.id):p.cat===cat);
+  const lista = ordenar(PRODUTOS.filter(p => porCat(p) && (!marcaSel || p.marca===marcaSel) && (!q || (p.nome+" "+(p.marca||"")).toLowerCase().includes(q))));
+  const fb = $("favBar"); fb.hidden = !(cat==="Favoritos" && lista.length);
+  if(!fb.hidden){
+    $("favTxt").textContent = lista.length+" produto(s) na sua lista. Salvos só neste aparelho.";
+    $("favSend").href = wa(`Olá! Esta é a minha lista de favoritos da ${LOJA.nome}:\n\n`+lista.map(p=>`• ${p.marca?p.marca+" ":""}${p.nome}${p.tam?" ("+p.tam+")":""} - ${preco(p)}`).join("\n")+`\n\nPode me ajudar a montar o pedido?`);
+  }
+  $("grid").innerHTML = lista.length ? lista.map(p=>{
+    const sel = dispTxt(p) || p.badge;
+    const fv = favs.includes(p.id);
+    return `
+    <article class="item${ok(p)?"":" indisp"}">
+      <div class="pw"><button class="thumb" data-open="${esc(p.id)}" style="background:${esc(p.cor)}66" aria-label="Ver detalhes de ${esc(p.nome)}">${imagem(p,170)}${sel?`<span class="badge b-${slug(sel)}">${esc(sel)}</span>`:""}</button>
+      <button class="fav" data-fav="${esc(p.id)}" aria-pressed="${fv}" aria-label="${fv?"Tirar dos favoritos":"Salvar nos favoritos"}: ${esc(p.nome)}">${HEART}</button></div>
       <span class="cat">${p.marca?esc(p.marca)+" · ":""}${esc(p.cat)}</span>
       <h3><button data-open="${esc(p.id)}">${esc(p.nome)}</button></h3>
       <span class="size">${esc(p.tam||"")}</span>
-      <div class="buy"><span class="price">${preco(p)}</span><button class="add" data-add="${esc(p.id)}">Adicionar</button></div>
-    </article>`).join("") : `<p class="empty">Nenhum produto encontrado. Chame a gente no WhatsApp que ajudamos você a encontrar.</p>`;
+      <div class="buy"><span class="price">${preco(p)}</span>${ok(p)?`<button class="add" data-add="${esc(p.id)}">Adicionar</button>`:`<a class="add alt" href="${avise(p)}" target="_blank" rel="noopener">Avise-me no WhatsApp</a>`}</div>
+    </article>`; }).join("") : `<p class="empty">${cat==="Favoritos"?"Você ainda não salvou nenhum favorito.":"Nenhum produto encontrado. Chame a gente no WhatsApp que ajudamos você a encontrar."}</p>`;
 }
 function renderTiles(){
   $("tiles").innerHTML = CATS().map(c=>{
@@ -826,7 +887,7 @@ function slidesInit(){
 
 /* ---------- carrinho ---------- */
 function renderCart(){
-  const ids = Object.keys(cart).filter(id=>PRODUTOS.some(p=>p.id==id));
+  const ids = Object.keys(cart).filter(id=>PRODUTOS.some(p=>p.id==id && ok(p)));
   const itens = ids.map(id=>({p:PRODUTOS.find(p=>p.id==id), q:cart[id]}));
   const qtd = itens.reduce((a,i)=>a+i.q,0);
   const total = itens.reduce((a,i)=>a+i.q*(i.p.preco||0),0);
@@ -841,6 +902,11 @@ function renderCart(){
       <div class="t2"><b>${esc(p.nome)}</b><span>${preco(p)}${p.tam?" · "+esc(p.tam):""}</span></div>
       <div class="qty"><button data-dec="${esc(p.id)}" aria-label="Diminuir">−</button><span>${q}</span><button data-inc="${esc(p.id)}" aria-label="Aumentar">+</button></div>
     </div>`).join("") : `<p class="empty">Seu carrinho está vazio.</p>`;
+  /* sugestões: produtos disponíveis que ainda não estão no pedido, de preferência de outra categoria */
+  const noPedido = new Set(ids), catsPedido = new Set(itens.map(i=>i.p.cat));
+  const cand = PRODUTOS.filter(p=>ok(p) && !noPedido.has(p.id)).sort((a,b)=>(catsPedido.has(a.cat)?1:0)-(catsPedido.has(b.cat)?1:0)).slice(0,2);
+  $("sug").hidden = !(itens.length && cand.length);
+  $("sug").innerHTML = cand.length ? `<span class="label">Você também pode gostar</span>`+cand.map(p=>`<div class="row">${p.foto?`<img src="${p.foto}" alt="" loading="lazy" decoding="async">`:"<i></i>"}<div><b>${esc(p.nome)}</b><span>${preco(p)}${p.tam?" · "+esc(p.tam):""}</span></div><button data-add="${esc(p.id)}" aria-label="Adicionar ${esc(p.nome)} ao pedido">+</button></div>`).join("") : "";
   const nome = $("cliente").value.trim(), obs = $("obs").value.trim();
   const cep = $("cep").value.replace(/\D/g,""), cidade = $("cidade").value.trim();
   const ent = $("entrega").value, pag = $("pagamento").value;
@@ -852,7 +918,7 @@ function renderCart(){
 }
 let toastTimer;
 function toast(t){ const e=$("toast"); e.textContent=t; e.hidden=false; clearTimeout(toastTimer); toastTimer=setTimeout(()=>e.hidden=true,1800); }
-function addItem(id){ cart[id]=(cart[id]||0)+1; renderCart(); toast("Adicionado ao pedido"); }
+function addItem(id){ const p=PRODUTOS.find(x=>x.id==id); if(!p || !ok(p)){ toast("Este produto não está disponível agora"); return; } cart[id]=(cart[id]||0)+1; renderCart(); toast("Adicionado ao pedido"); }
 let lastFocus = null;
 function show(el){ const ae=document.activeElement; closeAll(true); if(!lastFocus && ae && ae!==document.body) lastFocus=ae; $(el).hidden=false; $("scrim").hidden=false; }
 function closeAll(keep){ ["modal","drawer","menu"].forEach(i=>$(i).hidden=true); $("scrim").hidden=true; if(!keep && lastFocus){ try{ lastFocus.focus({preventScroll:true}); }catch(e){} lastFocus=null; } }
@@ -885,7 +951,8 @@ function openModal(id){
       <p class="desc">${esc(p.desc || INFO_CAT[p.cat] || "")}</p>
       ${p.uso?`<p class="desc"><b>Como usar:</b> ${esc(p.uso)}</p>`:""}
       <span class="price">${preco(p)}</span>
-      <button class="btn solid" data-add="${esc(p.id)}" data-close>Adicionar ao pedido</button>
+      ${ok(p)?`<button class="btn solid" data-add="${esc(p.id)}" data-close>Adicionar ao pedido</button>`:`<a class="btn solid" target="_blank" rel="noopener" href="${avise(p)}">Avise-me quando chegar</a>`}
+      <button class="btn ghost" data-fav="${esc(p.id)}" id="favBtn" aria-pressed="${favs.includes(p.id)}">${favs.includes(p.id)?"Tirar dos favoritos":"Salvar nos favoritos"}</button>
       <a class="btn ghost" target="_blank" rel="noopener" href="${wa(`Olá! Tenho uma dúvida sobre o produto: ${p.marca?p.marca+" ":""}${p.nome}${p.tam?" ("+p.tam+")":""}.`)}">Perguntar no WhatsApp</a>
       <a class="btn ghost" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(partilha)}">Compartilhar no WhatsApp</a>
       ${rel.length?`<div class="rel"><span class="label">Veja também</span><div class="relrow">${rel.map(r=>`<button data-open="${esc(r.id)}">${r.foto?`<img src="${r.foto}" alt="">`:"<i></i>"}<span>${esc(r.nome)}</span><b>${preco(r)}</b></button>`).join("")}</div></div>`:""}
@@ -910,7 +977,7 @@ function kitInfo(k){
   if(itens.length<2 || itens.length<k.itens.length) return null;
   const soma = itens.every(p=>p.preco!=null) ? itens.reduce((a,p)=>a+p.preco,0) : null;
   const total = k.preco!=null ? k.preco : soma;
-  return {itens, soma, total};
+  return {itens, soma, total, indisp:itens.some(p=>!ok(p))};
 }
 function renderKits(){
   const cards = KITS.map(k=>({k,i:kitInfo(k)})).filter(x=>x.i);
@@ -922,15 +989,22 @@ function renderKits(){
       <p>${esc(k.desc||"")}</p>
       <ul>${i.itens.map(p=>`<li>${esc(p.marca?p.marca+" ":"")}${esc(p.nome)}</li>`).join("")}</ul>
       <div class="kp"><b>${i.total==null?"Consulte o valor":brl(i.total)}</b>${i.soma!=null&&i.total!=null&&i.total<i.soma?`<s>${brl(i.soma)}</s><em>Economize ${brl(i.soma-i.total)}</em>`:""}</div>
-      <button class="add" data-kit="${esc(k.id)}">Adicionar kit ao pedido</button>
+      ${i.indisp?`<button class="add" disabled>Indisponível no momento</button>`:`<button class="add" data-kit="${esc(k.id)}">Adicionar kit ao pedido</button>`}
     </article>`).join("");
 }
 function addKit(id){
-  const k = KITS.find(x=>x.id===id), i = k&&kitInfo(k); if(!i) return;
+  const k = KITS.find(x=>x.id===id), i = k&&kitInfo(k); if(!i || i.indisp) return;
   i.itens.forEach(p=>{ cart[p.id]=(cart[p.id]||0)+1; }); renderCart(); toast("Kit adicionado ao pedido");
 }
 function renderFaq(){
   $("faqList").innerHTML = FAQ.map(f=>`<details><summary>${esc(f.p)}</summary><p>${esc(f.r)}</p>${f.l?`<button class="linkbtn" data-policy="${f.l}">Ver política completa</button>`:""}</details>`).join("");
+}
+function toggleFav(id){
+  if(!PRODUTOS.some(p=>p.id===id)) return;
+  favs = favs.includes(id) ? favs.filter(x=>x!==id) : [...favs,id]; saveFav();
+  renderChips(); renderGrid();
+  const fb=$("favBtn"); if(fb && fb.dataset.fav===id){ const on=favs.includes(id); fb.setAttribute("aria-pressed",String(on)); fb.textContent = on?"Tirar dos favoritos":"Salvar nos favoritos"; }
+  toast(favs.includes(id)?"Salvo nos favoritos":"Removido dos favoritos");
 }
 function filtrar(c){ cat=c; busca=""; $("search").value=""; renderChips(); renderGrid(); $("produtos").scrollIntoView({behavior:"smooth"}); }
 
@@ -944,6 +1018,7 @@ document.addEventListener("click", e=>{
   else if(t.dataset.mcat){ closeAll(); filtrar(t.dataset.mcat); }
   else if(t.dataset.acc!==undefined){ const s=$("sub"); const o=s.dataset.open==="1"; s.dataset.open=o?"":"1"; t.setAttribute("aria-expanded",String(!o)); }
   else if(t.dataset.open){ openModal(t.dataset.open); }
+  else if(t.dataset.fav){ toggleFav(t.dataset.fav); }
   else if(t.dataset.policy){ openPolicy(t.dataset.policy); }
   else if(t.dataset.pic){ trocarFoto(t); }
   else if(t.dataset.kit){ addKit(t.dataset.kit); }
@@ -955,6 +1030,8 @@ $("openMenu").onclick = ()=>{ show("menu"); $("closeMenu").focus(); };
 $("closeCart").onclick = $("closeMenu").onclick = $("scrim").onclick = closeAll;
 $("toggleSearch").onclick = ()=>{ const b=$("searchbar"); b.hidden=!b.hidden; if(!b.hidden) $("search").focus(); };
 document.addEventListener("keydown", e=>{ if(e.key==="Escape") closeAll(); });
+$("ordem").addEventListener("change", e=>{ ordem=e.target.value; renderGrid(); });
+$("marcaSel").addEventListener("change", e=>{ marcaSel=e.target.value; renderGrid(); });
 $("search").addEventListener("input", e=>{ busca = e.target.value; renderGrid(); if(busca) $("produtos").scrollIntoView({behavior:"smooth"}); });
 $("entrega").innerHTML = ENTREGAS.map(o=>`<option>${esc(o)}</option>`).join("");
 $("pagamento").innerHTML = PAGAMENTOS.map(o=>`<option>${esc(o)}</option>`).join("");
@@ -970,7 +1047,7 @@ $("atend").textContent = "WhatsApp: "+LOJA.telefone+(LOJA.horario?" · "+LOJA.ho
 $("legal").textContent = [LOJA.cnpj?"CNPJ "+LOJA.cnpj:"",LOJA.endereco].filter(Boolean).join(" · ");
 $("year").textContent = new Date().getFullYear();
 $("footName").textContent = LOJA.nome;
-renderChips(); renderGrid(); renderTiles(); renderSteps(); renderBrands(); renderReviews(); (function jsonld(){
+favs = favs.filter(id=>PRODUTOS.some(p=>p.id===id)); renderChips(); renderTools(); renderGrid(); renderTiles(); renderSteps(); renderBrands(); renderReviews(); (function jsonld(){
   try{
     const base = new URL(".", location.href).href, abs = p => new URL(p, location.href).href;
     const data = {"@context":"https://schema.org","@graph":[
@@ -978,7 +1055,7 @@ renderChips(); renderGrid(); renderTiles(); renderSteps(); renderBrands(); rende
        "address":{"@type":"PostalAddress","addressLocality":"Goiânia","addressRegion":"GO","addressCountry":"BR"},
        "sameAs":["https://www.instagram.com/"+LOJA.instagram+"/"]},
       {"@type":"ItemList","itemListElement":PRODUTOS.map((p,i)=>({"@type":"ListItem","position":i+1,"item":Object.assign({"@type":"Product","name":p.nome,"brand":{"@type":"Brand","name":p.marca||LOJA.nome},"description":p.desc||INFO_CAT[p.cat]||p.nome},
-        p.foto?{"image":abs(p.foto)}:{}, p.preco!=null?{"offers":{"@type":"Offer","price":Number(p.preco).toFixed(2),"priceCurrency":"BRL","url":LOJA.site||base}}:{})}))}
+        p.foto?{"image":abs(p.foto)}:{}, (p.preco!=null && p.disp!=="breve")?{"offers":{"@type":"Offer","price":Number(p.preco).toFixed(2),"priceCurrency":"BRL","availability":p.disp==="esgotado"?"https://schema.org/OutOfStock":"https://schema.org/InStock","url":LOJA.site||base}}:{})}))}
     ]};
     const el=document.createElement("script"); el.type="application/ld+json"; el.textContent=JSON.stringify(data).replace(/</g,"\\u003c"); document.head.appendChild(el);
   }catch(e){}
