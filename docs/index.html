@@ -263,6 +263,10 @@ footer a.btn{opacity:1;text-decoration:none}
 .total b{font-size:1.3rem;text-align:right}
 .total .lb{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600}
 .drawer .btn{width:100%}
+/* total e botão de enviar sempre à vista no carrinho */
+.drawer.cart{scroll-padding-bottom:130px}
+.drawer.cart .cartfoot{position:sticky;bottom:0;z-index:1;background:var(--surface);border-top:1px solid var(--line);margin-top:10px;padding-bottom:max(14px,env(safe-area-inset-bottom,0px))}
+.drawer.cart .cartfoot .total{padding-block:12px 10px}
 .btn[aria-disabled="true"]{opacity:.4;pointer-events:none}
 .note{color:var(--muted);font-size:.8rem;text-align:center;margin:10px 0 0}
 .modal{position:fixed;z-index:50;left:50%;top:50%;transform:translate(-50%,-50%);width:min(860px,calc(100% - 32px));max-height:calc(100% - 32px);overflow:auto;background:var(--surface);border-radius:20px;display:grid;grid-template-columns:1fr 1fr}
@@ -651,8 +655,8 @@ main:focus{outline:0}
   </div>
   <p class="hintf">Só uma preferência: a loja confirma as opções e o frete com você no WhatsApp.</p>
   <div class="field"><label for="obs">Endereço e observações</label><textarea id="obs" rows="2" placeholder="Rua, número, bairro, tipo de pele, dúvidas..."></textarea></div>
-  <div class="total"><span class="lb">Total</span><b id="total">R$ 0,00</b></div>
-  <a class="btn wa" id="send" href="#" target="_blank" rel="noopener" aria-disabled="true">Enviar pedido pelo WhatsApp</a>
+  <div class="cartfoot"><div class="total"><span class="lb">Total</span><b id="total">R$ 0,00</b></div>
+  <a class="btn wa" id="send" href="#" target="_blank" rel="noopener" aria-disabled="true">Enviar pedido pelo WhatsApp</a></div>
   <p class="note">Frete e pagamento são combinados na conversa.</p>
   <button class="linkbtn limpar" id="limpar" type="button">Esvaziar carrinho</button>
 </aside>
