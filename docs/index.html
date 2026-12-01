@@ -367,6 +367,14 @@ main:focus{outline:0}
 .faq summary::after{content:"+";font-weight:400;font-size:1.5rem;line-height:1;color:var(--brandtxt)}
 .faq details[open] summary::after{content:"–"}
 .faq p{margin:0 0 18px;color:var(--muted);max-width:70ch;padding-inline:4px}
+/* kit único em faixa larga (computador) */
+@media (min-width:900px){
+  .kits.solo{grid-template-columns:1fr}
+  .kits.solo .kit{display:grid;grid-template-columns:minmax(0,440px) minmax(0,1fr);column-gap:40px;row-gap:12px;align-content:center;padding:28px}
+  .kits.solo .kit>.strip{grid-column:1;grid-row:1/span 6;align-self:center}
+  .kits.solo .kit>:not(.strip){grid-column:2}
+  .kits.solo .kit .add{justify-self:start;min-width:280px}
+}
 /* ficha do produto */
 .picwrap{display:flex;flex-direction:column;min-width:0;background:var(--blush)}
 .picwrap .pic{flex:1}
@@ -384,7 +392,7 @@ main:focus{outline:0}
   .bar nav{display:flex}
   #openMenu{display:none}
   .tiles{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
-  .tile{max-height:520px}
+  .tile{aspect-ratio:1/1}
   .t{flex:1 0 auto}
 }
 @media (max-width:899px){
@@ -400,7 +408,7 @@ main:focus{outline:0}
   .bubble{width:110px;height:110px}
   .bubble svg{width:54px;height:54px}
   .hnav{display:none}
-  .steps{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:min(72%,250px);overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin-inline:-16px;padding:0 16px 8px}
+  .steps{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:min(72%,250px);overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin-inline:-16px;padding:0 16px 8px;scroll-padding-inline:16px}
   .step{scroll-snap-align:start;min-width:0}
   .modal{grid-template-columns:1fr}
   .modal .pic{min-height:0;height:min(34vh,300px)}
@@ -408,7 +416,7 @@ main:focus{outline:0}
   .modal h2{font-size:1.4rem}
 }
 @media (max-width:700px){
-  .grid{grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:min(74%,290px);overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;margin-inline:-16px;padding:0 16px 10px}
+  .grid{grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:min(74%,290px);overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;margin-inline:-16px;padding:0 16px 10px;scroll-padding-inline:16px}
   .item{scroll-snap-align:start}
   .sec{padding-block:34px}
   .fab{padding:14px;gap:0}
@@ -445,6 +453,7 @@ main:focus{outline:0}
   <div class="searchbar" id="searchbar" hidden><div class="wrap"><input id="search" type="search" placeholder="Buscar produto" aria-label="Buscar produto"></div></div>
 </header>
 
+<noscript><p style="margin:0;padding:28px 16px;text-align:center;background:#fbf8f4;color:#2b211b;font:16px/1.5 system-ui,sans-serif">Para ver o catálogo, ative o JavaScript do navegador. Ou peça direto pelo WhatsApp: <a href="https://wa.me/5564992267477" style="color:#744c2b;font-weight:700">(64) 99226-7477</a>.</p></noscript>
 <main id="conteudo" tabindex="-1">
   <section class="hero" aria-roledescription="carousel" aria-label="Destaques">
     <div class="slides" id="slides">
@@ -762,6 +771,10 @@ const esc = s => String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">"
 let cat = "Todos", busca = "", cart = {};
 try{ cart = JSON.parse(localStorage.getItem("cart")||"{}") }catch(e){}
 const save = () => { try{ localStorage.setItem("cart",JSON.stringify(cart)) }catch(e){} };
+/* número do pedido: nasce quando o carrinho recebe o primeiro item e some quando ele esvazia */
+let pedCod = ""; try{ pedCod = (localStorage.getItem("cartCode")||"").replace(/[^A-Z0-9]/g,"").slice(0,8); }catch(e){}
+const novoCod = () => { const A="ABCDEFGHJKMNPQRSTUVWXYZ23456789"; let s=""; try{ const b=new Uint8Array(5); crypto.getRandomValues(b); for(const v of b) s+=A[v%A.length]; }catch(e){ for(let i=0;i<5;i++) s+=A[Math.floor(Math.random()*A.length)]; } return s; };
+const saveCod = () => { try{ if(pedCod) localStorage.setItem("cartCode",pedCod); else localStorage.removeItem("cartCode"); }catch(e){} };
 const CATS = () => [...new Set(PRODUTOS.map(p=>p.cat))];
 const slug = t => String(t||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
 
@@ -912,6 +925,7 @@ function renderCart(){
   const qtd = itens.reduce((a,i)=>a+i.q,0);
   const total = itens.reduce((a,i)=>a+i.q*(i.p.preco||0),0);
   const pend = itens.some(i=>i.p.preco==null);
+  if(!qtd){ if(pedCod){ pedCod=""; saveCod(); } } else if(!pedCod){ pedCod=novoCod(); saveCod(); }
   $("count").textContent = qtd; $("barCount").textContent = qtd;
   $("total").textContent = pend ? (total?brl(total)+" + itens a confirmar":"A confirmar") : brl(total);
   $("barTotal").textContent = pend ? (total?brl(total)+"+":"A confirmar") : brl(total);
@@ -931,7 +945,7 @@ function renderCart(){
   const nome = $("cliente").value.trim(), obs = $("obs").value.trim();
   const cep = $("cep").value.replace(/\D/g,""), cidade = $("cidade").value.trim();
   const ent = $("entrega").value, pag = $("pagamento").value;
-  const msg = `Olá! Gostaria de fazer um pedido na ${LOJA.nome}:\n\n` +
+  const msg = `Olá! Gostaria de fazer um pedido na ${LOJA.nome}:\n` + (pedCod?`Pedido nº ${pedCod}\n`:"") + "\n" +
     itens.map(({p,q})=>`• ${q}x ${p.marca?p.marca+" ":""}${p.nome}${p.tam?" ("+p.tam+")":""}${p.preco==null?" - valor a confirmar":" - "+brl(p.preco*q)}`).join("\n") +
     `\n\nTotal: ${pend?(total?brl(total)+" (+ itens com valor a confirmar)":"valor a confirmar"):brl(total)}` + (nome?`\nNome: ${nome}`:"") + (cep.length===8?`\nCEP: ${cep.slice(0,5)}-${cep.slice(5)}`:"") + (cidade?`\nCidade: ${cidade}`:"") + (ent&&ent!=="A combinar"?`\nEntrega preferida: ${ent}`:"") + (pag&&pag!=="A combinar"?`\nPagamento preferido: ${pag}`:"") + (obs?`\nEndereço/obs: ${obs}`:"");
   const a = $("send"); a.href = wa(msg); a.setAttribute("aria-disabled", itens.length ? "false" : "true");
@@ -1005,7 +1019,7 @@ function kitInfo(k){
 }
 function renderKits(){
   const cards = KITS.map(k=>({k,i:kitInfo(k)})).filter(x=>x.i);
-  $("kits").hidden = !cards.length;
+  $("kits").hidden = !cards.length; $("kitsRow").classList.toggle("solo",cards.length===1);
   $("kitsRow").innerHTML = cards.map(({k,i})=>`
     <article class="kit">
       <div class="strip">${i.itens.slice(0,3).map(p=>p.foto?`<img src="${p.foto}" alt="">`:"<i></i>").join("")}</div>
