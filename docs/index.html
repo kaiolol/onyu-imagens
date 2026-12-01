@@ -5,7 +5,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>K-beauty | Skincare coreano em Goiânia</title>
 <meta name="description" content="Skincare coreano em Goiânia. Escolha seus produtos e faça o pedido pelo WhatsApp.">
+<link rel="canonical" href="https://kaiolol.github.io/onyu-imagens/">
 <meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
 <meta property="og:title" content="K-beauty">
 <meta property="og:description" content="Skincare coreano em Goiânia. Escolha seus produtos e faça o pedido pelo WhatsApp.">
 <meta property="og:image" content="https://kaiolol.github.io/onyu-imagens/thumb.png">
@@ -270,6 +272,26 @@ footer a:hover{opacity:1;text-decoration:underline}
 .label{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:600}
 
 
+/* sobre a loja */
+.about{display:grid;grid-template-columns:1.1fr .9fr;gap:36px;align-items:center}
+.about p{color:var(--muted);margin:0 0 12px;max-width:56ch;font-size:1rem}
+.about .acts{margin-top:18px}
+.about .pics img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:20px;display:block}
+.pilares{display:grid;gap:12px}
+.pilar{background:var(--blush);border-radius:var(--r);padding:18px 20px}
+.pilar b{display:block;font-size:1rem;margin-bottom:2px}
+.pilar span{color:var(--muted);font-size:.9rem}
+@media (max-width:899px){.about{grid-template-columns:1fr;gap:22px}}
+/* selos */
+.badge.b-novo{background:var(--brand);color:var(--brand-ink)}
+.badge.b-promocao{background:#b3261e;color:#fff}
+/* formulário do pedido */
+.drawer.cart{overflow-y:auto}
+.drawer.cart .items{flex:none;max-height:32vh}
+.field select{border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit;padding:10px 12px;width:100%}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.two .field{margin-top:12px}
+.hintf{color:var(--muted);font-size:.76rem;margin:2px 0 0}
 /* políticas */
 .modal.policy{grid-template-columns:1fr;width:min(740px,calc(100% - 32px))}
 .policy .info{padding:34px 32px 30px;gap:0}
@@ -366,7 +388,7 @@ footer a:hover{opacity:1;text-decoration:underline}
   <div class="wrap bar">
     <div class="left">
       <button class="icon" id="openMenu" aria-label="Abrir menu"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
-      <nav aria-label="Principal"><a href="#produtos">Produtos</a><a href="#rotina">Rotina</a><a href="#sobre">Sobre</a></nav>
+      <nav aria-label="Principal"><a href="#produtos">Produtos</a><a href="#rotina">Rotina</a><a href="#quemsomos">Sobre</a></nav>
     </div>
     <a class="brand" href="#" id="brandName">K-beauty</a>
     <div class="right">
@@ -477,6 +499,10 @@ footer a:hover{opacity:1;text-decoration:underline}
     </div>
   </section>
 
+  <section class="sec" id="quemsomos" aria-label="Sobre a loja" style="padding-top:8px">
+    <div class="wrap"><div class="about" id="aboutBox"></div></div>
+  </section>
+
   <section class="sec faq" id="faq" aria-label="Perguntas frequentes" style="padding-top:8px">
     <div class="wrap">
       <div class="sec-head"><div><span class="eyebrow">Dúvidas</span><h2>Perguntas frequentes</h2></div></div>
@@ -546,7 +572,16 @@ footer a:hover{opacity:1;text-decoration:underline}
   <div class="drawer-head"><h2>Seu pedido</h2><button class="close" id="closeCart" aria-label="Fechar carrinho">✕</button></div>
   <div class="items" id="items"></div>
   <div class="field"><label for="cliente">Seu nome</label><input id="cliente" autocomplete="name" placeholder="Como podemos te chamar?"></div>
-  <div class="field"><label for="obs">Observações</label><textarea id="obs" rows="2" placeholder="Endereço, tipo de pele, dúvidas..."></textarea></div>
+  <div class="two">
+    <div class="field"><label for="cep">CEP</label><input id="cep" inputmode="numeric" autocomplete="postal-code" maxlength="9" placeholder="00000-000"></div>
+    <div class="field"><label for="cidade">Cidade</label><input id="cidade" autocomplete="address-level2" placeholder="Ex.: Goiânia"></div>
+  </div>
+  <div class="two">
+    <div class="field"><label for="entrega">Entrega</label><select id="entrega"></select></div>
+    <div class="field"><label for="pagamento">Pagamento</label><select id="pagamento"></select></div>
+  </div>
+  <p class="hintf">Só uma preferência: a loja confirma as opções e o frete com você no WhatsApp.</p>
+  <div class="field"><label for="obs">Endereço e observações</label><textarea id="obs" rows="2" placeholder="Rua, número, bairro, tipo de pele, dúvidas..."></textarea></div>
   <div class="total"><span class="lb">Total</span><b id="total">R$ 0,00</b></div>
   <a class="btn wa" id="send" href="#" target="_blank" rel="noopener" aria-disabled="true">Enviar pedido pelo WhatsApp</a>
   <p class="note">Frete e pagamento são combinados na conversa.</p>
@@ -568,6 +603,20 @@ const LOJA = {
 /* Avaliações REAIS de clientes. Enquanto estiver vazio, a seção não aparece.
    Formato: {titulo:"Texto curto", texto:"Depoimento", nome:"Nome, Cidade"} */
 const AVALIACOES = [];
+/* Seção "Sobre a loja". foto: caminho de uma imagem sua (ex.: "img/sobre.jpg"). Sem foto, aparecem os três pontos fortes. */
+const SOBRE = {
+  titulo:"Sobre a K-beauty",
+  texto:["A K-beauty é uma loja de skincare coreano em Goiânia, GO. Escolhemos os produtos com cuidado e atendemos você de perto, pelo WhatsApp, do primeiro pedido ao rastreio.","Conte sobre a sua pele e a gente indica uma rotina. Se tiver dúvida sobre como usar um produto, é só perguntar."],
+  foto:"",
+  pilares:[
+    {t:"Curadoria", d:"Produtos de skincare coreano escolhidos com cuidado."},
+    {t:"Atendimento próximo", d:"Dicas de uso e sugestão de rotina para o seu tipo de pele."},
+    {t:"Pedido simples", d:"Você escolhe no site e finaliza direto no WhatsApp."}
+  ]
+};
+/* Opções do pedido. A loja confirma as formas disponíveis na conversa. */
+const ENTREGAS = ["A combinar","Correios","Moto (aplicativo) em Goiânia","Transportadora"];
+const PAGAMENTOS = ["A combinar","Pix","Cartão"];
 /* Kits. itens = ids dos produtos. Sem "preco", o kit custa a soma dos itens.
    Para dar desconto, escreva o preço do kit em "preco" (ex.: preco:399.9). */
 const KITS = [
@@ -595,7 +644,7 @@ const POLITICAS = {
   ]},
   privacidade:{titulo:"Política de privacidade", atualizado:"01/12/2026", secoes:[
     {h:"Quem somos", p:["A K-beauty é uma loja de skincare coreano em Goiânia, GO, responsável pelo tratamento dos dados descritos nesta política. Para qualquer assunto sobre seus dados, fale com a gente pelo WhatsApp (64) 99226-7477."]},
-    {h:"Quais dados usamos", p:["Este site não pede cadastro nem senha. Os dados chegam até nós quando você envia o pedido ou conversa com a gente pelo WhatsApp: seu nome, seu telefone, os produtos escolhidos e as observações que você escrever, como endereço, CEP e dúvidas sobre a sua pele.","Evite enviar informações de saúde além do necessário. Se você contar, por exemplo, sobre alergias ou sensibilidade, usamos apenas para orientar a sua escolha."]},
+    {h:"Quais dados usamos", p:["Este site não pede cadastro nem senha. Os dados chegam até nós quando você envia o pedido ou conversa com a gente pelo WhatsApp: seu nome, seu telefone, os produtos escolhidos e o CEP, a cidade, a forma de entrega e de pagamento que você preferir e as observações que escrever, como endereço e dúvidas sobre a sua pele.","Evite enviar informações de saúde além do necessário. Se você contar, por exemplo, sobre alergias ou sensibilidade, usamos apenas para orientar a sua escolha."]},
     {h:"Para que usamos", p:["Para atender e entregar o seu pedido, tirar dúvidas, combinar pagamento e frete, tratar de trocas e devoluções e cumprir obrigações legais. Só enviamos novidades e lançamentos se você pedir."]},
     {h:"Base legal", p:["Tratamos seus dados para realizar a compra que você pediu (execução de contrato e procedimentos preliminares), para cumprir obrigações legais, com o seu consentimento, quando for o caso, como no envio de novidades, e para proteger a loja e os clientes contra fraudes."]},
     {h:"Com quem compartilhamos", p:["Compartilhamos apenas o necessário: nome, telefone e endereço com os Correios, a transportadora ou o entregador de moto, para entregar o pedido; e os dados do pagamento com o meio de pagamento combinado na conversa. O WhatsApp, da Meta, é o canal em que conversamos, e tem as próprias regras de privacidade. Não vendemos os seus dados."]},
@@ -657,6 +706,7 @@ let cat = "Todos", busca = "", cart = {};
 try{ cart = JSON.parse(localStorage.getItem("cart")||"{}") }catch(e){}
 const save = () => { try{ localStorage.setItem("cart",JSON.stringify(cart)) }catch(e){} };
 const CATS = () => [...new Set(PRODUTOS.map(p=>p.cat))];
+const slug = t => String(t||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
 
 function frasco(p, s){
   const c = p.cor, st = "var(--brand)";
@@ -666,15 +716,15 @@ const imagem = (p,s) => p.foto ? `<img src="${p.foto}" alt="${esc(p.nome)}" load
 
 /* ---------- vitrine ---------- */
 function renderChips(){
-  const cats = ["Todos", ...CATS()];
+  const cats = ["Todos", ...(PRODUTOS.some(p=>p.badge)?["Destaques"]:[]), ...CATS()];
   $("chips").innerHTML = cats.map(c=>`<button class="tab" aria-pressed="${c===cat}" data-cat="${esc(c)}">${esc(c)}</button>`).join("");
 }
 function renderGrid(){
   const q = busca.trim().toLowerCase();
-  const lista = PRODUTOS.filter(p => (cat==="Todos"||p.cat===cat) && (!q || (p.nome+" "+(p.marca||"")).toLowerCase().includes(q)));
+  const lista = PRODUTOS.filter(p => (cat==="Todos"||(cat==="Destaques"?!!p.badge:p.cat===cat)) && (!q || (p.nome+" "+(p.marca||"")).toLowerCase().includes(q)));
   $("grid").innerHTML = lista.length ? lista.map(p=>`
     <article class="item">
-      <button class="thumb" data-open="${esc(p.id)}" style="background:${esc(p.cor)}66" aria-label="Ver detalhes de ${esc(p.nome)}">${imagem(p,170)}${p.badge?`<span class="badge">${esc(p.badge)}</span>`:""}</button>
+      <button class="thumb" data-open="${esc(p.id)}" style="background:${esc(p.cor)}66" aria-label="Ver detalhes de ${esc(p.nome)}">${imagem(p,170)}${p.badge?`<span class="badge b-${slug(p.badge)}">${esc(p.badge)}</span>`:""}</button>
       <span class="cat">${p.marca?esc(p.marca)+" · ":""}${esc(p.cat)}</span>
       <h3><button data-open="${esc(p.id)}">${esc(p.nome)}</button></h3>
       <span class="size">${esc(p.tam||"")}</span>
@@ -710,6 +760,15 @@ function renderBanners(){
     alvo.innerHTML = `<div class="ph"><img src="${p.foto}" alt="${esc(p.nome)}">${b.chip?`<span class="chip">${esc(b.chip)}</span>`:""}</div>`;
   });
 }
+function renderAbout(){
+  const a = SOBRE; if(!a || !a.texto || !a.texto.length){ $("quemsomos").hidden=true; return; }
+  $("aboutBox").innerHTML = `
+    <div><span class="eyebrow">Quem somos</span><h2 style="margin:6px 0 14px">${esc(a.titulo)}</h2>
+      ${a.texto.map(t=>`<p>${esc(t)}</p>`).join("")}
+      <div class="acts"><a class="btn wa" data-wa="Olá! Gostaria de conhecer melhor a loja." href="#" target="_blank" rel="noopener">Falar com a loja</a></div></div>
+    <div class="${a.foto?"pics":"pilares"}">${a.foto?`<img src="${esc(a.foto)}" alt="${esc(a.titulo)}">`:(a.pilares||[]).map(x=>`<div class="pilar"><b>${esc(x.t)}</b><span>${esc(x.d)}</span></div>`).join("")}</div>`;
+  $("aboutBox").querySelectorAll("[data-wa]").forEach(el=>el.href=wa(el.dataset.wa));
+}
 function renderCollage(){
   const fs = PRODUTOS.filter(p=>p.foto).slice(0,3);
   $("collage").innerHTML = fs.map(p=>`<img src="${p.foto}" alt="">`).join("");
@@ -725,7 +784,7 @@ function renderMenu(){
     <button data-policy="envio">Política de envio</button>
     <button data-policy="troca">Troca e devolução</button>
     <button data-policy="privacidade">Política de privacidade</button>
-    <a href="#sobre" data-link>Sobre a loja</a>
+    <a href="#quemsomos" data-link>Sobre a loja</a>
     <a href="https://www.instagram.com/${esc(LOJA.instagram)}/" target="_blank" rel="noopener">Instagram</a>
     <a href="${wa("Olá! Vim pelo site e gostaria de tirar uma dúvida.")}" target="_blank" rel="noopener">Falar no WhatsApp</a>`;
 }
@@ -761,9 +820,11 @@ function renderCart(){
       <div class="qty"><button data-dec="${esc(p.id)}" aria-label="Diminuir">−</button><span>${q}</span><button data-inc="${esc(p.id)}" aria-label="Aumentar">+</button></div>
     </div>`).join("") : `<p class="empty">Seu carrinho está vazio.</p>`;
   const nome = $("cliente").value.trim(), obs = $("obs").value.trim();
+  const cep = $("cep").value.replace(/\D/g,""), cidade = $("cidade").value.trim();
+  const ent = $("entrega").value, pag = $("pagamento").value;
   const msg = `Olá! Gostaria de fazer um pedido na ${LOJA.nome}:\n\n` +
     itens.map(({p,q})=>`• ${q}x ${p.marca?p.marca+" ":""}${p.nome}${p.tam?" ("+p.tam+")":""}${p.preco==null?" - valor a confirmar":" - "+brl(p.preco*q)}`).join("\n") +
-    `\n\nTotal: ${pend?(total?brl(total)+" (+ itens com valor a confirmar)":"valor a confirmar"):brl(total)}` + (nome?`\nNome: ${nome}`:"") + (obs?`\nObs: ${obs}`:"");
+    `\n\nTotal: ${pend?(total?brl(total)+" (+ itens com valor a confirmar)":"valor a confirmar"):brl(total)}` + (nome?`\nNome: ${nome}`:"") + (cep.length===8?`\nCEP: ${cep.slice(0,5)}-${cep.slice(5)}`:"") + (cidade?`\nCidade: ${cidade}`:"") + (ent&&ent!=="A combinar"?`\nEntrega preferida: ${ent}`:"") + (pag&&pag!=="A combinar"?`\nPagamento preferido: ${pag}`:"") + (obs?`\nEndereço/obs: ${obs}`:"");
   const a = $("send"); a.href = wa(msg); a.setAttribute("aria-disabled", itens.length ? "false" : "true");
   save();
 }
@@ -863,6 +924,10 @@ $("closeCart").onclick = $("closeMenu").onclick = $("scrim").onclick = closeAll;
 $("toggleSearch").onclick = ()=>{ const b=$("searchbar"); b.hidden=!b.hidden; if(!b.hidden) $("search").focus(); };
 document.addEventListener("keydown", e=>{ if(e.key==="Escape") closeAll(); });
 $("search").addEventListener("input", e=>{ busca = e.target.value; renderGrid(); if(busca) $("produtos").scrollIntoView({behavior:"smooth"}); });
+$("entrega").innerHTML = ENTREGAS.map(o=>`<option>${esc(o)}</option>`).join("");
+$("pagamento").innerHTML = PAGAMENTOS.map(o=>`<option>${esc(o)}</option>`).join("");
+$("cep").addEventListener("input", e=>{ const d=e.target.value.replace(/\D/g,"").slice(0,8); e.target.value = d.length>5 ? d.slice(0,5)+"-"+d.slice(5) : d; renderCart(); });
+["cidade","entrega","pagamento"].forEach(i=>$(i).addEventListener("input", renderCart));
 $("cliente").addEventListener("input", renderCart);
 $("obs").addEventListener("input", renderCart);
 
@@ -873,7 +938,20 @@ $("atend").textContent = "WhatsApp: "+LOJA.telefone+(LOJA.horario?" · "+LOJA.ho
 $("legal").textContent = [LOJA.cnpj?"CNPJ "+LOJA.cnpj:"",LOJA.endereco].filter(Boolean).join(" · ");
 $("year").textContent = new Date().getFullYear();
 $("footName").textContent = LOJA.nome;
-renderChips(); renderGrid(); renderTiles(); renderSteps(); renderBrands(); renderReviews(); renderCollage(); renderBanners(); renderKits(); renderFaq(); renderMenu(); renderCart(); slidesInit();
+renderChips(); renderGrid(); renderTiles(); renderSteps(); renderBrands(); renderReviews(); (function jsonld(){
+  try{
+    const base = new URL(".", location.href).href, abs = p => new URL(p, location.href).href;
+    const data = {"@context":"https://schema.org","@graph":[
+      {"@type":"Store","name":LOJA.nome,"url":LOJA.site||base,"telephone":"+"+LOJA.whatsapp,"image":abs("thumb.png"),
+       "address":{"@type":"PostalAddress","addressLocality":"Goiânia","addressRegion":"GO","addressCountry":"BR"},
+       "sameAs":["https://www.instagram.com/"+LOJA.instagram+"/"]},
+      {"@type":"ItemList","itemListElement":PRODUTOS.map((p,i)=>({"@type":"ListItem","position":i+1,"item":Object.assign({"@type":"Product","name":p.nome,"brand":{"@type":"Brand","name":p.marca||LOJA.nome},"description":p.desc||INFO_CAT[p.cat]||p.nome},
+        p.foto?{"image":abs(p.foto)}:{}, p.preco!=null?{"offers":{"@type":"Offer","price":Number(p.preco).toFixed(2),"priceCurrency":"BRL","url":LOJA.site||base}}:{})}))}
+    ]};
+    const el=document.createElement("script"); el.type="application/ld+json"; el.textContent=JSON.stringify(data).replace(/</g,"\\u003c"); document.head.appendChild(el);
+  }catch(e){}
+})();
+renderAbout(); renderCollage(); renderBanners(); renderKits(); renderFaq(); renderMenu(); renderCart(); slidesInit();
 </script>
 </body>
 </html>
