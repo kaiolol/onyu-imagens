@@ -67,6 +67,9 @@ def montar(dados_dir):
             it["tam"] = txt(p.get("tam"), 40)
         pr = p.get("preco")
         it["preco"] = float(pr) if isinstance(pr, (int, float)) and not isinstance(pr, bool) and pr >= 0 else None
+        pa = p.get("precoAntes")
+        if it["preco"] is not None and isinstance(pa, (int, float)) and not isinstance(pa, bool) and pa > it["preco"]:
+            it["precoAntes"] = float(pa)
         cor = p.get("cor")
         it["cor"] = cor if isinstance(cor, str) and re.fullmatch(r"#[0-9a-fA-F]{6}", cor) else "#eadfd0"
         for campo, chave in (("desc", "desc"), ("uso", "uso"), ("selo", "badge")):

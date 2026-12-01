@@ -18,25 +18,26 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%23c2476b'/%3E%3Ctext x='32' y='43' font-family='Arial' font-size='34' font-weight='700' text-anchor='middle' fill='white'%3EK%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="image" href="img/banner-1.jpg" media="(min-width:900px)">
-<link rel="preload" as="image" href="img/banner-1-m.jpg" media="(max-width:899px)">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap">
+<link rel="preload" as="image" href="img/banner-1.jpg" media="(min-width:900px)" fetchpriority="high">
+<link rel="preload" as="image" href="img/banner-1-m.jpg" media="(max-width:899px)" fetchpriority="high">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap"></noscript>
 <style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
 <style>
 /* Layout: loja de vitrine. Faixa de aviso, cabeçalho com menu/busca/carrinho, banner deslizante, faixa de confiança, categorias em blocos, vitrine de produtos, guia de pele, rotina, marcas, rodapé escuro e menu lateral */
 :root{
   --bg:#ffffff; --surface:#ffffff; --ink:#1f1a1c; --muted:#6f6366; --line:#f0e2e4;
-  --brand:#c2476b; --brand-ink:#ffffff; --blush:#fbe9ec; --blush2:#f6d3da; --deep:#4a1f2d; --deep-ink:#fff4f6; --wa:#1c8f50;
+  --brand:#c2476b; --brand-ink:#ffffff; --blush:#fbe9ec; --blush2:#f6d3da; --deep:#4a1f2d; --deep-ink:#fff4f6; --wa:#157a3d; --brandtxt:#a83254;
   --accent:var(--brand); --accent-ink:var(--brand-ink);
   --font:'Montserrat',system-ui,-apple-system,'Segoe UI',sans-serif;
   --r:14px;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
   --bg:#171012; --surface:#211618; --ink:#f8eced; --muted:#c9aeb2; --line:#3a2a2d;
-  --brand:#ee7d9c; --brand-ink:#1a0e11; --blush:#2b1a1e; --blush2:#3a2229; --deep:#0f0809; --deep-ink:#f8eced; --wa:#2fb36a; color-scheme:dark}}
+  --brand:#ee7d9c; --brand-ink:#1a0e11; --blush:#2b1a1e; --blush2:#3a2229; --deep:#0f0809; --deep-ink:#f8eced; --wa:#157a3d; --brandtxt:#ee7d9c; color-scheme:dark}}
 :root[data-theme="dark"]{
   --bg:#171012; --surface:#211618; --ink:#f8eced; --muted:#c9aeb2; --line:#3a2a2d;
-  --brand:#ee7d9c; --brand-ink:#1a0e11; --blush:#2b1a1e; --blush2:#3a2229; --deep:#0f0809; --deep-ink:#f8eced; --wa:#2fb36a; color-scheme:dark}
+  --brand:#ee7d9c; --brand-ink:#1a0e11; --blush:#2b1a1e; --blush2:#3a2229; --deep:#0f0809; --deep-ink:#f8eced; --wa:#157a3d; --brandtxt:#ee7d9c; color-scheme:dark}
 
 *{box-sizing:border-box}
 [hidden]{display:none!important}
@@ -48,7 +49,7 @@ a{color:inherit}
 :focus-visible{outline:2px solid var(--brand);outline-offset:3px}
 [id]{scroll-margin-top:96px}
 .wrap{max-width:1240px;margin-inline:auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
-.eyebrow{font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;font-weight:600;color:var(--brand)}
+.eyebrow{font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;font-weight:600;color:var(--brandtxt)}
 .sec{padding-block:44px}
 .sec h2{font-size:clamp(1.5rem,3.4vw,2.2rem)}
 .sec-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px 24px;margin-bottom:22px}
@@ -96,7 +97,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .slide .viz{display:grid;place-items:center;min-width:0}
 .s1{background:linear-gradient(120deg,var(--blush),var(--blush2))}
 .s2{background:var(--deep);color:var(--deep-ink)}
-.s2 .eyebrow{color:var(--blush2)}
+.s2 .eyebrow{color:#f6d3da}
 .s3{background:var(--blush)}
 .viz svg{width:min(100%,340px);height:auto}
 .collage{display:flex;gap:12px;align-items:center;justify-content:center}
@@ -126,7 +127,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .slide.photo .viz{display:none}
 .slide.photo.claro{background:var(--img) right center/cover no-repeat #fbe9ec;color:#1f1a1c}
 .slide.photo.claro::before{display:none}
-.slide.photo.claro .eyebrow{color:#c2476b;opacity:1}
+.slide.photo.claro .eyebrow{color:#a83254;opacity:1}
 .slide.photo.claro .btn.solid{background:#1f1a1c;color:#fff;border-color:#1f1a1c}
 .slide.photo.claro .btn.solid:hover{background:#c2476b;border-color:#c2476b}
 
@@ -187,7 +188,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .step .num{font-weight:700;font-size:2rem;color:var(--brand);line-height:1}
 .step b{font-size:1.05rem}
 .step span.d{font-size:.84rem;color:var(--muted);line-height:1.45}
-.step .go{margin-top:auto;padding-top:8px;font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:var(--brand)}
+.step .go{margin-top:auto;padding-top:8px;font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:var(--brandtxt)}
 
 /* marcas */
 .brands{border-block:1px solid var(--line);padding-block:26px}
@@ -208,11 +209,12 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .news p{margin:8px 0 0;opacity:.8;max-width:52ch}
 footer{background:var(--deep);color:var(--deep-ink);border-top:1px solid rgba(255,255,255,.14);padding-block:40px 120px}
 .fcols{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:32px}
-footer h4{font-size:.8rem;letter-spacing:.16em;text-transform:uppercase;margin-bottom:14px}
+footer h3{font-size:.8rem;letter-spacing:.16em;text-transform:uppercase;margin-bottom:14px}
 footer p{margin:0 0 10px;opacity:.82;font-size:.92rem}
 footer ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 footer a{text-decoration:none;opacity:.88;font-size:.92rem}
 footer a:hover{opacity:1;text-decoration:underline}
+footer a.btn{opacity:1;text-decoration:none}
 .copy{margin-top:34px;padding-top:18px;border-top:1px solid rgba(255,255,255,.14);font-size:.8rem;opacity:.7}
 .ig{display:inline-grid;place-items:center;width:44px;height:44px;border:1px solid rgba(255,255,255,.4);border-radius:10px;margin-top:6px}
 .ig svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2}
@@ -299,6 +301,10 @@ footer a:hover{opacity:1;text-decoration:underline}
 .sug .row button{border:2px solid var(--ink);background:none;border-radius:999px;width:36px;height:36px;font-weight:700;font-size:1.1rem;line-height:1}
 .sug .row button:hover{background:var(--ink);color:var(--bg)}
 .kit .add[disabled]{opacity:.5;cursor:default}
+.price .old{color:var(--muted);font-weight:400;font-size:.8em;margin-right:8px}
+.price .off{font-style:normal;font-size:.7rem;font-weight:700;background:var(--brand);color:var(--brand-ink);border-radius:999px;padding:3px 9px;margin-left:8px;vertical-align:middle}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.linkbtn.limpar{display:block;margin:8px auto 0;text-align:center;font-size:.82rem;color:var(--muted);text-decoration:underline;opacity:1}
 /* instagram */
 .igbox{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center;background:var(--blush);border-radius:24px;padding:36px}
 .igbox p{margin:0 0 18px;color:var(--muted)}
@@ -353,7 +359,7 @@ main:focus{outline:0}
 .kit .kp{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-top:auto}
 .kit .kp b{font-size:1.4rem;font-variant-numeric:tabular-nums}
 .kit .kp s{color:var(--muted);font-size:.95rem}
-.kit .kp em{font-style:normal;font-size:.78rem;font-weight:700;color:var(--brand)}
+.kit .kp em{font-style:normal;font-size:.78rem;font-weight:700;color:var(--brandtxt)}
 /* perguntas frequentes */
 .faq details{border-bottom:1px solid var(--line)}
 .faq summary{list-style:none;cursor:pointer;padding:18px 4px;font-weight:600;display:flex;justify-content:space-between;gap:16px;font-size:1rem}
@@ -423,7 +429,7 @@ main:focus{outline:0}
 </head>
 <body>
 <a class="skip" href="#conteudo">Pular para o conteúdo</a>
-<div class="announce" id="announce">Pedidos pelo WhatsApp · Frete e pagamento combinados na conversa</div>
+<div class="announce" id="announce" role="region" aria-label="Aviso da loja">Pedidos pelo WhatsApp · Frete e pagamento combinados na conversa</div>
 <header class="top">
   <div class="wrap bar">
     <div class="left">
@@ -442,7 +448,7 @@ main:focus{outline:0}
 <main id="conteudo" tabindex="-1">
   <section class="hero" aria-roledescription="carousel" aria-label="Destaques">
     <div class="slides" id="slides">
-      <article class="slide s1" role="group" aria-roledescription="slide" aria-label="1 de 3">
+      <div class="slide s1" role="group" aria-roledescription="slide" aria-label="1 de 3">
         <div class="tx">
           <span class="eyebrow">Seu cuidado. Seu ritual.</span>
           <h1>Skincare coreano direto no seu WhatsApp</h1>
@@ -464,8 +470,8 @@ main:focus{outline:0}
             <rect x="278" y="358" width="80" height="112" rx="16" fill="#fffafa" style="stroke:var(--brand)" stroke-width="3"/>
           </svg>
         </div>
-      </article>
-      <article class="slide s2" role="group" aria-roledescription="slide" aria-label="2 de 3">
+      </div>
+      <div class="slide s2" role="group" aria-roledescription="slide" aria-label="2 de 3">
         <div class="tx">
           <span class="eyebrow">Monte do seu jeito</span>
           <h2>Sua rotina completa em um único pedido</h2>
@@ -473,8 +479,8 @@ main:focus{outline:0}
           <a class="btn light" href="#kits">Ver kits e rotina</a>
         </div>
         <div class="viz" aria-hidden="true"><div class="collage" id="collage"></div></div>
-      </article>
-      <article class="slide s3" role="group" aria-roledescription="slide" aria-label="3 de 3">
+      </div>
+      <div class="slide s3" role="group" aria-roledescription="slide" aria-label="3 de 3">
         <div class="tx">
           <span class="eyebrow">Atendimento personalizado</span>
           <h2>Conte da sua pele, a gente indica</h2>
@@ -482,7 +488,7 @@ main:focus{outline:0}
           <a class="btn rose" href="#pele">Escolher meu tipo de pele</a>
         </div>
         <div class="viz" id="viz3" aria-hidden="true"><div class="bubble"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 13.9c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.2-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.3.5-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.4.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.1.1.7-.1 1.3z"/></svg></div></div>
-      </article>
+      </div>
     </div>
     <button class="hnav prev" id="prevSlide" aria-label="Banner anterior"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
     <button class="hnav next" id="nextSlide" aria-label="Próximo banner"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
@@ -490,7 +496,7 @@ main:focus{outline:0}
   </section>
 
   <section class="trust" aria-label="Como funciona">
-    <div class="wrap">
+    <div class="wrap" tabindex="0" role="region" aria-label="Como funciona a loja">
       <div class="t"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg><div><b>Atendimento personalizado</b><span>Dicas de uso para cada tipo de pele</span></div></div>
       <div class="t"><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.7A8 8 0 1 1 21 12z"/></svg><div><b>Pedido pelo WhatsApp</b><span>Rápido, direto com a loja</span></div></div>
       <div class="t"><svg viewBox="0 0 24 24"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg><div><b>Entrega combinada</b><span>Frete e prazo definidos na conversa</span></div></div>
@@ -584,21 +590,21 @@ main:focus{outline:0}
   <div class="wrap">
     <div class="fcols">
       <div>
-        <h4>Sobre</h4>
+        <h3>Sobre</h3>
         <p>Curadoria especial de skincare coreano, com atendimento próximo e dicas de uso para cada tipo de pele. Goiânia, GO.</p>
         <a class="ig" id="igLink" href="#" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/></svg></a>
       </div>
       <div>
-        <h4>Atendimento</h4>
+        <h3>Atendimento</h3>
         <p id="atend">WhatsApp: (64) 99226-7477</p>
         <a class="btn wa" data-wa="Olá! Vim pelo site e gostaria de tirar uma dúvida." href="#" target="_blank" rel="noopener">WhatsApp</a>
       </div>
       <div>
-        <h4>Navegação</h4>
+        <h3>Navegação</h3>
         <ul><li><a href="#produtos">Produtos</a></li><li><a href="#rotina">Rotina coreana</a></li><li><a href="#pele">Guia de pele</a></li><li><a href="#categorias">Categorias</a></li><li><a href="#faq">Perguntas frequentes</a></li></ul>
       </div>
       <div>
-        <h4>Como comprar</h4>
+        <h3>Como comprar</h3>
         <p>Escolha os produtos, informe seu nome e envie. O pedido chega pronto no WhatsApp para combinarmos pagamento e entrega.</p>
         <ul style="margin-top:12px"><li><button class="linkbtn" data-policy="envio">Política de envio</button></li><li><button class="linkbtn" data-policy="troca">Política de troca e devolução</button></li><li><button class="linkbtn" data-policy="privacidade">Política de privacidade</button></li></ul>
       </div>
@@ -607,10 +613,10 @@ main:focus{outline:0}
   </div>
 </footer>
 
-<div class="dock" id="dock">
-  <a class="fab" data-wa="Olá! Vim pelo site e gostaria de tirar uma dúvida." href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 13.9c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.2-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.3.5-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.4.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.1.1.7-.1 1.3z"/></svg><span style="margin-left:10px">WhatsApp</span></a>
-</div>
-<div class="orderbar" id="orderbar" hidden>
+<aside class="dock" id="dock" aria-label="Atalho do WhatsApp">
+  <a class="fab" aria-label="Falar com a loja no WhatsApp" data-wa="Olá! Vim pelo site e gostaria de tirar uma dúvida." href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 13.9c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.2-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.3.5-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.4.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.1.1.7-.1 1.3z"/></svg><span style="margin-left:10px">WhatsApp</span></a>
+</aside>
+<div class="orderbar" id="orderbar" role="region" aria-label="Resumo do pedido" hidden>
   <div class="sum"><small><span id="barCount">0</span> item(ns)</small><b id="barTotal">R$ 0,00</b></div>
   <button id="barOpen">Finalizar pedido</button>
 </div>
@@ -639,6 +645,7 @@ main:focus{outline:0}
   <div class="total"><span class="lb">Total</span><b id="total">R$ 0,00</b></div>
   <a class="btn wa" id="send" href="#" target="_blank" rel="noopener" aria-disabled="true">Enviar pedido pelo WhatsApp</a>
   <p class="note">Frete e pagamento são combinados na conversa.</p>
+  <button class="linkbtn limpar" id="limpar" type="button">Esvaziar carrinho</button>
 </aside>
 <div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-label="Detalhes do produto"></div>
 
@@ -740,6 +747,9 @@ const brl = n => n.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
 Object.assign(LOJA, LOJA_DADOS);
 const preco = p => p.preco==null ? (p.disp==="breve"?"Em breve":p.disp==="esgotado"?"Esgotado":"Consulte o valor") : brl(p.preco);
 const ok = p => !p.disp;
+const promo = p => p.precoAntes!=null && p.preco!=null && p.precoAntes>p.preco;
+const precoHtml = p => promo(p) ? `<s class="old"><span class="sr">De </span>${brl(p.precoAntes)}</s><span class="sr"> por </span>${brl(p.preco)}<em class="off">-${Math.round((1-p.preco/p.precoAntes)*100)}%</em>` : preco(p);
+const norm = t => String(t||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
 const dispTxt = p => p.disp==="breve"?"Em breve":p.disp==="esgotado"?"Esgotado":"";
 const avise = p => wa(`Olá! Quero ser avisada quando chegar: ${p.marca?p.marca+" ":""}${p.nome}${p.tam?" ("+p.tam+")":""}.`);
 let ordem = "padrao", marcaSel = "", favs = [];
@@ -782,9 +792,9 @@ function ordenar(l){
   return r;
 }
 function renderGrid(){
-  const q = busca.trim().toLowerCase();
+  const q = norm(busca.trim());
   const porCat = p => cat==="Todos" || (cat==="Destaques"?!!p.badge:cat==="Favoritos"?favs.includes(p.id):p.cat===cat);
-  const lista = ordenar(PRODUTOS.filter(p => porCat(p) && (!marcaSel || p.marca===marcaSel) && (!q || (p.nome+" "+(p.marca||"")).toLowerCase().includes(q))));
+  const lista = ordenar(PRODUTOS.filter(p => porCat(p) && (!marcaSel || p.marca===marcaSel) && (!q || norm(p.nome+" "+(p.marca||"")+" "+p.cat+" "+(p.tam||"")).includes(q))));
   const fb = $("favBar"); fb.hidden = !(cat==="Favoritos" && lista.length);
   if(!fb.hidden){
     $("favTxt").textContent = lista.length+" produto(s) na sua lista. Salvos só neste aparelho.";
@@ -795,18 +805,18 @@ function renderGrid(){
     const fv = favs.includes(p.id);
     return `
     <article class="item${ok(p)?"":" indisp"}">
-      <div class="pw"><button class="thumb" data-open="${esc(p.id)}" style="background:${esc(p.cor)}66" aria-label="Ver detalhes de ${esc(p.nome)}">${imagem(p,170)}${sel?`<span class="badge b-${slug(sel)}">${esc(sel)}</span>`:""}</button>
+      <div class="pw"><button class="thumb" data-open="${esc(p.id)}" style="background:${esc(p.cor)}66" aria-label="${esc(p.nome)}${sel?", "+esc(sel):""}">${imagem(p,170)}${sel?`<span class="badge b-${slug(sel)}">${esc(sel)}</span>`:""}</button>
       <button class="fav" data-fav="${esc(p.id)}" aria-pressed="${fv}" aria-label="${fv?"Tirar dos favoritos":"Salvar nos favoritos"}: ${esc(p.nome)}">${HEART}</button></div>
       <span class="cat">${p.marca?esc(p.marca)+" · ":""}${esc(p.cat)}</span>
       <h3><button data-open="${esc(p.id)}">${esc(p.nome)}</button></h3>
       <span class="size">${esc(p.tam||"")}</span>
-      <div class="buy"><span class="price">${preco(p)}</span>${ok(p)?`<button class="add" data-add="${esc(p.id)}">Adicionar</button>`:`<a class="add alt" href="${avise(p)}" target="_blank" rel="noopener">Avise-me no WhatsApp</a>`}</div>
+      <div class="buy"><span class="price">${precoHtml(p)}</span>${ok(p)?`<button class="add" data-add="${esc(p.id)}">Adicionar</button>`:`<a class="add alt" href="${avise(p)}" target="_blank" rel="noopener">Avise-me no WhatsApp</a>`}</div>
     </article>`; }).join("") : `<p class="empty">${cat==="Favoritos"?"Você ainda não salvou nenhum favorito.":"Nenhum produto encontrado. Chame a gente no WhatsApp que ajudamos você a encontrar."}</p>`;
 }
 function renderTiles(){
   $("tiles").innerHTML = CATS().map(c=>{
     const ps = PRODUTOS.filter(p=>p.cat===c); const p = ps.find(x=>x.foto)||ps[0];
-    return `<button class="tile" data-tile="${esc(c)}" aria-label="Ver ${esc(c)}">${p&&p.foto?`<img src="${p.foto}" alt="">`:""}<span>${esc(c)}</span><span class="n">${ps.length} produto${ps.length>1?"s":""}</span></button>`;
+    return `<button class="tile" data-tile="${esc(c)}">${p&&p.foto?`<img src="${p.foto}" alt="">`:""}<span>${esc(c)}</span><span class="n">${ps.length} produto${ps.length>1?"s":""}</span></button>`;
   }).join("");
 }
 function renderSteps(){
@@ -906,6 +916,7 @@ function renderCart(){
   $("total").textContent = pend ? (total?brl(total)+" + itens a confirmar":"A confirmar") : brl(total);
   $("barTotal").textContent = pend ? (total?brl(total)+"+":"A confirmar") : brl(total);
   $("orderbar").hidden = qtd===0; $("dock").hidden = qtd>0;
+  $("limpar").hidden = qtd===0;
   $("items").innerHTML = itens.length ? itens.map(({p,q})=>`
     <div class="line">
       <div class="mini" style="background:${esc(p.cor)}66">${imagem(p,44)}</div>
@@ -930,9 +941,10 @@ let toastTimer;
 function toast(t){ const e=$("toast"); e.textContent=t; e.hidden=false; clearTimeout(toastTimer); toastTimer=setTimeout(()=>e.hidden=true,1800); }
 function addItem(id){ const p=PRODUTOS.find(x=>x.id==id); if(!p || !ok(p)){ toast("Este produto não está disponível agora"); return; } cart[id]=(cart[id]||0)+1; renderCart(); toast("Adicionado ao pedido"); }
 let lastFocus = null;
-function show(el){ const ae=document.activeElement; closeAll(true); if(!lastFocus && ae && ae!==document.body) lastFocus=ae; $(el).hidden=false; $("scrim").hidden=false; }
+function setBg(on){ document.querySelectorAll("main,header.top,footer,#announce,#dock,#orderbar,.skip").forEach(e=>{ e.inert = on; }); }
+function show(el){ const ae=document.activeElement; closeAll(true); if(!lastFocus && ae && ae!==document.body) lastFocus=ae; $(el).hidden=false; $("scrim").hidden=false; setBg(true); }
 function limparHash(){ try{ if(/^#produto-/.test(location.hash)) history.replaceState(null,"",location.pathname+location.search); }catch(e){} }
-function closeAll(keep){ if(!keep) limparHash(); ["modal","drawer","menu"].forEach(i=>$(i).hidden=true); $("scrim").hidden=true; if(!keep && lastFocus){ try{ lastFocus.focus({preventScroll:true}); }catch(e){} lastFocus=null; } }
+function closeAll(keep){ if(!keep) limparHash(); ["modal","drawer","menu"].forEach(i=>$(i).hidden=true); $("scrim").hidden=true; if(!keep) setBg(false); if(!keep && lastFocus){ try{ lastFocus.focus({preventScroll:true}); }catch(e){} lastFocus=null; } }
 function abertos(){ return ["modal","drawer","menu"].map($).find(e=>!e.hidden); }
 document.addEventListener("keydown", e=>{
   if(e.key!=="Tab") return; const box=abertos(); if(!box) return;
@@ -961,7 +973,7 @@ function openModal(id){
       <span class="size">${esc(p.tam||"")}</span>
       <p class="desc">${esc(p.desc || INFO_CAT[p.cat] || "")}</p>
       ${p.uso?`<p class="desc"><b>Como usar:</b> ${esc(p.uso)}</p>`:""}
-      <span class="price">${preco(p)}</span>
+      <span class="price">${precoHtml(p)}</span>
       ${ok(p)?`<button class="btn solid" data-add="${esc(p.id)}" data-close>Adicionar ao pedido</button>`:`<a class="btn solid" target="_blank" rel="noopener" href="${avise(p)}">Avise-me quando chegar</a>`}
       <button class="btn ghost" data-fav="${esc(p.id)}" id="favBtn" aria-pressed="${favs.includes(p.id)}">${favs.includes(p.id)?"Tirar dos favoritos":"Salvar nos favoritos"}</button>
       <a class="btn ghost" target="_blank" rel="noopener" href="${wa(`Olá! Tenho uma dúvida sobre o produto: ${p.marca?p.marca+" ":""}${p.nome}${p.tam?" ("+p.tam+")":""}.`)}">Perguntar no WhatsApp</a>
@@ -978,7 +990,7 @@ function openPolicy(id){
   $("modal").innerHTML = `<button class="x" data-close aria-label="Fechar">✕</button><div class="info"><h2>${esc(pol.titulo)}</h2><div class="upd">Atualizada em ${esc(pol.atualizado)}</div>`+
     pol.secoes.map(x=>`<h3>${esc(x.h)}</h3>${(x.p||[]).map(t=>`<p>${esc(t)}</p>`).join("")}${x.ol?`<ol>${x.ol.map(t=>`<li>${esc(t)}</li>`).join("")}</ol>`:""}`).join("")+
     `<a class="btn wa" style="margin-top:18px" target="_blank" rel="noopener" href="${wa("Olá! Tenho uma dúvida sobre a "+pol.titulo.toLowerCase()+".")}">Falar no WhatsApp</a></div>`;
-  $("modal").hidden=false; $("scrim").hidden=false; $("modal").scrollTop=0; $("modal").querySelector(".x").focus({preventScroll:true});
+  $("modal").hidden=false; $("scrim").hidden=false; setBg(true); $("modal").scrollTop=0; $("modal").querySelector(".x").focus({preventScroll:true});
 }
 function trocarFoto(t){
   const pic=$("pic"); pic.innerHTML=`<img src="${t.dataset.pic}" alt="">`; pic.dataset.ficha=t.dataset.contain||"";
@@ -1037,6 +1049,8 @@ document.addEventListener("click", e=>{
   else if(t.dataset.inc){ cart[t.dataset.inc]++; renderCart(); }
   else if(t.dataset.dec){ if(--cart[t.dataset.dec]<=0) delete cart[t.dataset.dec]; renderCart(); }
 });
+$("limpar").addEventListener("click",()=>{ const b=$("limpar"); if(!b.dataset.sure){ b.dataset.sure="1"; b.textContent="Toque de novo para esvaziar"; setTimeout(()=>{ delete b.dataset.sure; b.textContent="Esvaziar carrinho"; },4000); return; } delete b.dataset.sure; b.textContent="Esvaziar carrinho"; cart={}; renderCart(); toast("Carrinho esvaziado"); });
+$("send").addEventListener("click",()=>{ if($("send").getAttribute("aria-disabled")!=="true") toast("WhatsApp aberto. Envie a mensagem para a loja receber o seu pedido."); });
 $("openCart").onclick = $("barOpen").onclick = ()=>{ show("drawer"); $("closeCart").focus(); };
 $("openMenu").onclick = ()=>{ show("menu"); $("closeMenu").focus(); };
 $("closeCart").onclick = $("closeMenu").onclick = $("scrim").onclick = closeAll;
