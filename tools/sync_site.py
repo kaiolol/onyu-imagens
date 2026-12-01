@@ -14,6 +14,7 @@ import argparse, base64, hashlib, json, os, re, shutil, subprocess, sys, tempfil
 DESTINOS = {"produtos", "kits", "rotina", "pele", "faq", "sobre"}
 LINKS = {"envio", "troca", "privacidade"}
 MAX = {"curto": 160, "texto": 1200}
+AVISO_PADRAO = "Pedidos pelo WhatsApp · Frete e pagamento combinados na conversa"
 
 
 def carregar(pasta):
@@ -114,11 +115,23 @@ def montar(dados_dir):
                 if q.get("l") in LINKS:
                     e["l"] = q["l"]
                 faq.append(e)
+        av = cont.get("aviso") if isinstance(cont.get("aviso"), dict) else {}
+        aviso = ({"ativo": av.get("ativo") is not False, "texto": txt(av.get("texto"), 160)} if "aviso" in cont
+                 else {"ativo": True, "texto": AVISO_PADRAO})
+        ld = cont.get("loja") if isinstance(cont.get("loja"), dict) else {}
+        loja = {"razao": txt(ld.get("razao"), 120), "cnpj": txt(ld.get("cnpj"), 24), "endereco": txt(ld.get("endereco"), 200), "horario": txt(ld.get("horario"), 80)}
+        avals = []
+        for r in (cont.get("avaliacoes") or [])[:30]:
+            if isinstance(r, dict) and txt(r.get("texto"), 600) and txt(r.get("nome"), 80):
+                avals.append({"titulo": txt(r.get("titulo"), 100), "texto": txt(r.get("texto"), 600), "nome": txt(r.get("nome"), 80)})
         bloco_cont = ("/*@@CONTEUDO@@*/\n"
                       "const BANNERS_TXT = " + js(banners) + ";\n"
                       "const SOBRE = " + js(sobre) + ";\n"
                       "const KITS = " + js(kits) + ";\n"
                       "const FAQ = " + js(faq) + ";\n"
+                      "const AVISO = " + js(aviso) + ";\n"
+                      "const LOJA_DADOS = " + js(loja) + ";\n"
+                      "const AVALIACOES = " + js(avals) + ";\n"
                       "/*@@FIM CONTEUDO@@*/")
         h.update(bloco_cont.encode())
     return bloco_prod, bloco_cont, imagens, h.hexdigest(), len(itens)

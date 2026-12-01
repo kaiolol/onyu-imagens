@@ -653,9 +653,6 @@ const LOJA = {
   cnpj: "",                    // Só aparece se preenchido
   endereco: ""                 // Só aparece se preenchido
 };
-/* Avaliações REAIS de clientes. Enquanto estiver vazio, a seção não aparece.
-   Formato: {titulo:"Texto curto", texto:"Depoimento", nome:"Nome, Cidade"} */
-const AVALIACOES = [];
 /* Opções do pedido. A loja confirma as formas disponíveis na conversa. */
 const ENTREGAS = ["A combinar","Correios","Moto (aplicativo) em Goiânia","Transportadora"];
 const PAGAMENTOS = ["A combinar","Pix","Cartão"];
@@ -665,6 +662,9 @@ const BANNERS_TXT = [{"eyebrow": "Seu cuidado. Seu ritual.", "titulo": "Skincare
 const SOBRE = {"titulo": "Sobre a K-beauty", "texto": ["A K-beauty é uma loja de skincare coreano em Goiânia, GO. Escolhemos os produtos com cuidado e atendemos você de perto, pelo WhatsApp, do primeiro pedido ao rastreio.", "Conte sobre a sua pele e a gente indica uma rotina. Se tiver dúvida sobre como usar um produto, é só perguntar."], "foto": "", "pilares": [{"t": "Curadoria", "d": "Produtos de skincare coreano escolhidos com cuidado."}, {"t": "Atendimento próximo", "d": "Dicas de uso e sugestão de rotina para o seu tipo de pele."}, {"t": "Pedido simples", "d": "Você escolhe no site e finaliza direto no WhatsApp."}]};
 const KITS = [{"id": "kit-rotina", "nome": "Kit rotina de cuidados", "desc": "Pads, booster e creme para os olhos no mesmo pedido.", "itens": ["medicube-zero-pore-pad", "celimax-retinal-shot-booster", "numbuzin-no9"]}];
 const FAQ = [{"p": "Como faço um pedido?", "r": "Escolha os produtos, toque em Adicionar, informe seu nome e envie. O pedido chega pronto no nosso WhatsApp e confirmamos tudo com você."}, {"p": "Quais são as formas de pagamento?", "r": "As formas de pagamento e o valor final do pedido são combinados direto na conversa pelo WhatsApp."}, {"p": "Como funciona a entrega?", "r": "Enviamos pelos Correios, por transportadora ou por entrega de moto (aplicativo) em Goiânia, conforme o seu endereço. Postamos ou despachamos em até 2 dias úteis depois da confirmação do pagamento. O frete é calculado pelo seu CEP e informado antes de você fechar o pedido.", "l": "envio"}, {"p": "Posso trocar ou devolver?", "r": "Em até 7 dias depois de receber, você pode desistir da compra sem dar explicação. Produto com defeito, vencido, danificado ou diferente do pedido também é trocado ou reembolsado.", "l": "troca"}, {"p": "Não sei qual é o meu tipo de pele. E agora?", "r": "Sem problema. Use o guia de pele aqui no site e conte para a gente: indicamos uma rotina para você."}, {"p": "Posso usar produtos com retinol ou ácidos?", "r": "Esses produtos pedem cuidado. Siga o modo de uso de cada um e proteja a pele do sol durante o dia. Em caso de pele sensível, gravidez, amamentação ou dúvida, converse com a gente e com o seu dermatologista antes de usar."}];
+const AVISO = {"ativo": true, "texto": "Pedidos pelo WhatsApp · Frete e pagamento combinados na conversa"};
+const LOJA_DADOS = {"razao": "", "cnpj": "", "endereco": "", "horario": ""};
+const AVALIACOES = [];
 /*@@FIM CONTEUDO@@*/
 /* Políticas da loja. Cada seção: h = título, p = parágrafos, ol = passos numerados. */
 const POLITICAS = {
@@ -735,6 +735,7 @@ const INFO_CAT = {
 };
 
 const brl = n => n.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
+Object.assign(LOJA, LOJA_DADOS);
 const preco = p => p.preco==null ? (p.disp==="breve"?"Em breve":p.disp==="esgotado"?"Esgotado":"Consulte o valor") : brl(p.preco);
 const ok = p => !p.disp;
 const dispTxt = p => p.disp==="breve"?"Em breve":p.disp==="esgotado"?"Esgotado":"";
@@ -813,6 +814,11 @@ function renderSteps(){
 function renderBrands(){
   const m = [...new Set(PRODUTOS.map(p=>p.marca).filter(Boolean))];
   $("marcas").hidden = m.length<2; $("brandsRow").innerHTML = m.map(x=>`<span>${esc(x)}</span>`).join("");
+}
+function renderAviso(){
+  const el_ = $("announce"); if(!el_) return;
+  const t = (AVISO && AVISO.ativo && AVISO.texto || "").trim();
+  el_.hidden = !t; if(t) el_.textContent = t;
 }
 function renderReviews(){
   $("avaliacoes").hidden = !AVALIACOES.length;
@@ -921,7 +927,8 @@ function toast(t){ const e=$("toast"); e.textContent=t; e.hidden=false; clearTim
 function addItem(id){ const p=PRODUTOS.find(x=>x.id==id); if(!p || !ok(p)){ toast("Este produto não está disponível agora"); return; } cart[id]=(cart[id]||0)+1; renderCart(); toast("Adicionado ao pedido"); }
 let lastFocus = null;
 function show(el){ const ae=document.activeElement; closeAll(true); if(!lastFocus && ae && ae!==document.body) lastFocus=ae; $(el).hidden=false; $("scrim").hidden=false; }
-function closeAll(keep){ ["modal","drawer","menu"].forEach(i=>$(i).hidden=true); $("scrim").hidden=true; if(!keep && lastFocus){ try{ lastFocus.focus({preventScroll:true}); }catch(e){} lastFocus=null; } }
+function limparHash(){ try{ if(/^#produto-/.test(location.hash)) history.replaceState(null,"",location.pathname+location.search); }catch(e){} }
+function closeAll(keep){ if(!keep) limparHash(); ["modal","drawer","menu"].forEach(i=>$(i).hidden=true); $("scrim").hidden=true; if(!keep && lastFocus){ try{ lastFocus.focus({preventScroll:true}); }catch(e){} lastFocus=null; } }
 function abertos(){ return ["modal","drawer","menu"].map($).find(e=>!e.hidden); }
 document.addEventListener("keydown", e=>{
   if(e.key!=="Tab") return; const box=abertos(); if(!box) return;
@@ -936,7 +943,7 @@ function openModal(id){
   const p = PRODUTOS.find(x=>x.id==id); if(!p) return;
   const fotos = [p.foto,...(p.extras||[]),p.ficha].filter(Boolean);
   const rel = relacionados(p);
-  const partilha = `Olha este produto da ${LOJA.nome}: ${p.marca?p.marca+" ":""}${p.nome}${p.tam?" ("+p.tam+")":""} - ${preco(p)}${LOJA.site?"\n"+LOJA.site:""}`;
+  const partilha = `Olha este produto da ${LOJA.nome}: ${p.marca?p.marca+" ":""}${p.nome}${p.tam?" ("+p.tam+")":""} - ${preco(p)}${LOJA.site?"\n"+LOJA.site+"#produto-"+p.id:""}`;
   $("modal").className = "modal";
   $("modal").innerHTML = `
     <button class="x" data-close aria-label="Fechar">✕</button>
@@ -958,6 +965,7 @@ function openModal(id){
       ${rel.length?`<div class="rel"><span class="label">Veja também</span><div class="relrow">${rel.map(r=>`<button data-open="${esc(r.id)}">${r.foto?`<img src="${r.foto}" alt="">`:"<i></i>"}<span>${esc(r.nome)}</span><b>${preco(r)}</b></button>`).join("")}</div></div>`:""}
     </div>`;
   show("modal"); const x=$("modal").querySelector(".x"); if(x) x.focus({preventScroll:true});
+  try{ history.replaceState(null,"",location.pathname+location.search+"#produto-"+p.id); }catch(e){}
 }
 function openPolicy(id){
   const pol = POLITICAS[id]; if(!pol) return;
@@ -1044,7 +1052,7 @@ $("pills").innerHTML = TIPOS_PELE.map(t=>`<a class="pill" target="_blank" rel="n
 document.querySelectorAll("[data-wa]").forEach(a=>a.href = wa(a.dataset.wa));
 $("igLink").href = `https://www.instagram.com/${LOJA.instagram}/`;
 $("atend").textContent = "WhatsApp: "+LOJA.telefone+(LOJA.horario?" · "+LOJA.horario:"");
-$("legal").textContent = [LOJA.cnpj?"CNPJ "+LOJA.cnpj:"",LOJA.endereco].filter(Boolean).join(" · ");
+$("legal").textContent = [LOJA.razao,LOJA.cnpj?"CNPJ "+LOJA.cnpj:"",LOJA.endereco].filter(Boolean).join(" · ");
 $("year").textContent = new Date().getFullYear();
 $("footName").textContent = LOJA.nome;
 favs = favs.filter(id=>PRODUTOS.some(p=>p.id===id)); renderChips(); renderTools(); renderGrid(); renderTiles(); renderSteps(); renderBrands(); renderReviews(); (function jsonld(){
@@ -1060,7 +1068,9 @@ favs = favs.filter(id=>PRODUTOS.some(p=>p.id===id)); renderChips(); renderTools(
     const el=document.createElement("script"); el.type="application/ld+json"; el.textContent=JSON.stringify(data).replace(/</g,"\\u003c"); document.head.appendChild(el);
   }catch(e){}
 })();
-renderAbout(); renderInsta(); renderCollage(); renderBannerText(); renderBanners(); renderKits(); renderFaq(); renderMenu(); renderCart(); slidesInit();
+function abrirDoHash(){ const m=/^#produto-([A-Za-z0-9_-]+)$/.exec(location.hash); if(m && PRODUTOS.some(p=>p.id===m[1])) openModal(m[1]); }
+window.addEventListener("hashchange",abrirDoHash);
+renderAviso(); renderAbout(); renderInsta(); renderCollage(); renderBannerText(); renderBanners(); renderKits(); renderFaq(); renderMenu(); renderCart(); slidesInit(); abrirDoHash();
 </script>
 </body>
 </html>
