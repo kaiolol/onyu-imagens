@@ -16,6 +16,10 @@
 <meta name="theme-color" content="#c2476b">
 <meta name="google" content="notranslate">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%23c2476b'/%3E%3Ctext x='32' y='43' font-family='Arial' font-size='34' font-weight='700' text-anchor='middle' fill='white'%3EK%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="image" href="img/banner-1.jpg" media="(min-width:900px)">
+<link rel="preload" as="image" href="img/banner-1-m.jpg" media="(max-width:899px)">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap">
 <style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
 <style>
@@ -272,6 +276,17 @@ footer a:hover{opacity:1;text-decoration:underline}
 .label{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:600}
 
 
+/* instagram */
+.igbox{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center;background:var(--blush);border-radius:24px;padding:36px}
+.igbox p{margin:0 0 18px;color:var(--muted)}
+.igstrip{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.igstrip img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:14px;display:block}
+@media (max-width:899px){.igbox{grid-template-columns:1fr;padding:26px 20px;gap:20px}}
+/* acessibilidade */
+.skip{position:absolute;left:12px;top:-60px;z-index:100;background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:10px;font-weight:700;text-decoration:none}
+.skip:focus{top:12px}
+main:focus{outline:0}
+.qty button{width:36px;height:36px}
 /* sobre a loja */
 .about{display:grid;grid-template-columns:1.1fr .9fr;gap:36px;align-items:center}
 .about p{color:var(--muted);margin:0 0 12px;max-width:56ch;font-size:1rem}
@@ -383,6 +398,7 @@ footer a:hover{opacity:1;text-decoration:underline}
 </style>
 </head>
 <body>
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
 <div class="announce" id="announce">Pedidos pelo WhatsApp · Frete e pagamento combinados na conversa</div>
 <header class="top">
   <div class="wrap bar">
@@ -399,10 +415,10 @@ footer a:hover{opacity:1;text-decoration:underline}
   <div class="searchbar" id="searchbar" hidden><div class="wrap"><input id="search" type="search" placeholder="Buscar produto" aria-label="Buscar produto"></div></div>
 </header>
 
-<main>
-  <section class="hero" aria-label="Destaques">
+<main id="conteudo" tabindex="-1">
+  <section class="hero" aria-roledescription="carousel" aria-label="Destaques">
     <div class="slides" id="slides">
-      <article class="slide s1">
+      <article class="slide s1" role="group" aria-roledescription="slide" aria-label="1 de 3">
         <div class="tx">
           <span class="eyebrow">Seu cuidado. Seu ritual.</span>
           <h1>Skincare coreano direto no seu WhatsApp</h1>
@@ -425,7 +441,7 @@ footer a:hover{opacity:1;text-decoration:underline}
           </svg>
         </div>
       </article>
-      <article class="slide s2">
+      <article class="slide s2" role="group" aria-roledescription="slide" aria-label="2 de 3">
         <div class="tx">
           <span class="eyebrow">Monte do seu jeito</span>
           <h2>Sua rotina completa em um único pedido</h2>
@@ -434,7 +450,7 @@ footer a:hover{opacity:1;text-decoration:underline}
         </div>
         <div class="viz" aria-hidden="true"><div class="collage" id="collage"></div></div>
       </article>
-      <article class="slide s3">
+      <article class="slide s3" role="group" aria-roledescription="slide" aria-label="3 de 3">
         <div class="tx">
           <span class="eyebrow">Atendimento personalizado</span>
           <h2>Conte da sua pele, a gente indica</h2>
@@ -517,6 +533,14 @@ footer a:hover{opacity:1;text-decoration:underline}
       <div class="sec-head"><div><span class="eyebrow">Clientes</span><h2>O que dizem sobre a loja</h2></div></div>
       <div class="revs" id="revs"></div>
     </div>
+  </section>
+
+  <section class="sec" id="instagram" aria-label="Instagram" style="padding-top:8px">
+    <div class="wrap"><div class="igbox">
+      <div><span class="eyebrow">Instagram</span><h2 style="margin:6px 0 10px">Siga a gente no Instagram</h2><p id="igTxt">Acompanhe as novidades da loja em <b id="igUser"></b>.</p>
+        <a class="btn solid" id="igBtn" href="#" target="_blank" rel="noopener">Seguir no Instagram</a></div>
+      <div class="igstrip" id="igStrip" aria-hidden="true"></div>
+    </div></div>
   </section>
 
   <section class="news" id="novidades">
@@ -603,34 +627,16 @@ const LOJA = {
 /* Avaliações REAIS de clientes. Enquanto estiver vazio, a seção não aparece.
    Formato: {titulo:"Texto curto", texto:"Depoimento", nome:"Nome, Cidade"} */
 const AVALIACOES = [];
-/* Seção "Sobre a loja". foto: caminho de uma imagem sua (ex.: "img/sobre.jpg"). Sem foto, aparecem os três pontos fortes. */
-const SOBRE = {
-  titulo:"Sobre a K-beauty",
-  texto:["A K-beauty é uma loja de skincare coreano em Goiânia, GO. Escolhemos os produtos com cuidado e atendemos você de perto, pelo WhatsApp, do primeiro pedido ao rastreio.","Conte sobre a sua pele e a gente indica uma rotina. Se tiver dúvida sobre como usar um produto, é só perguntar."],
-  foto:"",
-  pilares:[
-    {t:"Curadoria", d:"Produtos de skincare coreano escolhidos com cuidado."},
-    {t:"Atendimento próximo", d:"Dicas de uso e sugestão de rotina para o seu tipo de pele."},
-    {t:"Pedido simples", d:"Você escolhe no site e finaliza direto no WhatsApp."}
-  ]
-};
 /* Opções do pedido. A loja confirma as formas disponíveis na conversa. */
 const ENTREGAS = ["A combinar","Correios","Moto (aplicativo) em Goiânia","Transportadora"];
 const PAGAMENTOS = ["A combinar","Pix","Cartão"];
-/* Kits. itens = ids dos produtos. Sem "preco", o kit custa a soma dos itens.
-   Para dar desconto, escreva o preço do kit em "preco" (ex.: preco:399.9). */
-const KITS = [
-  {id:"kit-rotina", nome:"Kit rotina de cuidados", desc:"Pads, booster e creme para os olhos no mesmo pedido.", itens:["medicube-zero-pore-pad","celimax-retinal-shot-booster","numbuzin-no9"]}
-];
-/* Perguntas frequentes. Confira e ajuste as respostas conforme a sua loja. l = política que o link abre. */
-const FAQ = [
-  {p:"Como faço um pedido?", r:"Escolha os produtos, toque em Adicionar, informe seu nome e envie. O pedido chega pronto no nosso WhatsApp e confirmamos tudo com você."},
-  {p:"Quais são as formas de pagamento?", r:"As formas de pagamento e o valor final do pedido são combinados direto na conversa pelo WhatsApp."},
-  {p:"Como funciona a entrega?", r:"Enviamos pelos Correios, por transportadora ou por entrega de moto (aplicativo) em Goiânia, conforme o seu endereço. Postamos ou despachamos em até 2 dias úteis depois da confirmação do pagamento. O frete é calculado pelo seu CEP e informado antes de você fechar o pedido.", l:"envio"},
-  {p:"Posso trocar ou devolver?", r:"Em até 7 dias depois de receber, você pode desistir da compra sem dar explicação. Produto com defeito, vencido, danificado ou diferente do pedido também é trocado ou reembolsado.", l:"troca"},
-  {p:"Não sei qual é o meu tipo de pele. E agora?", r:"Sem problema. Use o guia de pele aqui no site e conte para a gente: indicamos uma rotina para você."},
-  {p:"Posso usar produtos com retinol ou ácidos?", r:"Esses produtos pedem cuidado. Siga o modo de uso de cada um e proteja a pele do sol durante o dia. Em caso de pele sensível, gravidez, amamentação ou dúvida, converse com a gente e com o seu dermatologista antes de usar."}
-];
+/* ===== CONTEÚDO EDITÁVEL (o painel do catálogo substitui este bloco) ===== */
+/*@@CONTEUDO@@*/
+const BANNERS_TXT = [{"eyebrow": "Seu cuidado. Seu ritual.", "titulo": "Skincare coreano direto no seu WhatsApp", "texto": "Escolha seus produtos, monte o pedido e finalize com a gente. O frete é calculado pelo seu CEP.", "botao": "Escolher produtos", "destino": "produtos"}, {"eyebrow": "Monte do seu jeito", "titulo": "Sua rotina completa em um único pedido", "texto": "Do tônico ao creme para os olhos: escolha cada etapa ou leve o kit pronto.", "botao": "Ver kits e rotina", "destino": "kits"}, {"eyebrow": "Atendimento personalizado", "titulo": "Conte da sua pele, a gente indica", "texto": "Escolha o seu tipo de pele e receba uma sugestão de rotina pelo WhatsApp.", "botao": "Escolher meu tipo de pele", "destino": "pele"}];
+const SOBRE = {"titulo": "Sobre a K-beauty", "texto": ["A K-beauty é uma loja de skincare coreano em Goiânia, GO. Escolhemos os produtos com cuidado e atendemos você de perto, pelo WhatsApp, do primeiro pedido ao rastreio.", "Conte sobre a sua pele e a gente indica uma rotina. Se tiver dúvida sobre como usar um produto, é só perguntar."], "foto": "", "pilares": [{"t": "Curadoria", "d": "Produtos de skincare coreano escolhidos com cuidado."}, {"t": "Atendimento próximo", "d": "Dicas de uso e sugestão de rotina para o seu tipo de pele."}, {"t": "Pedido simples", "d": "Você escolhe no site e finaliza direto no WhatsApp."}]};
+const KITS = [{"id": "kit-rotina", "nome": "Kit rotina de cuidados", "desc": "Pads, booster e creme para os olhos no mesmo pedido.", "itens": ["medicube-zero-pore-pad", "celimax-retinal-shot-booster", "numbuzin-no9"]}];
+const FAQ = [{"p": "Como faço um pedido?", "r": "Escolha os produtos, toque em Adicionar, informe seu nome e envie. O pedido chega pronto no nosso WhatsApp e confirmamos tudo com você."}, {"p": "Quais são as formas de pagamento?", "r": "As formas de pagamento e o valor final do pedido são combinados direto na conversa pelo WhatsApp."}, {"p": "Como funciona a entrega?", "r": "Enviamos pelos Correios, por transportadora ou por entrega de moto (aplicativo) em Goiânia, conforme o seu endereço. Postamos ou despachamos em até 2 dias úteis depois da confirmação do pagamento. O frete é calculado pelo seu CEP e informado antes de você fechar o pedido.", "l": "envio"}, {"p": "Posso trocar ou devolver?", "r": "Em até 7 dias depois de receber, você pode desistir da compra sem dar explicação. Produto com defeito, vencido, danificado ou diferente do pedido também é trocado ou reembolsado.", "l": "troca"}, {"p": "Não sei qual é o meu tipo de pele. E agora?", "r": "Sem problema. Use o guia de pele aqui no site e conte para a gente: indicamos uma rotina para você."}, {"p": "Posso usar produtos com retinol ou ácidos?", "r": "Esses produtos pedem cuidado. Siga o modo de uso de cada um e proteja a pele do sol durante o dia. Em caso de pele sensível, gravidez, amamentação ou dúvida, converse com a gente e com o seu dermatologista antes de usar."}];
+/*@@FIM CONTEUDO@@*/
 /* Políticas da loja. Cada seção: h = título, p = parágrafos, ol = passos numerados. */
 const POLITICAS = {
   envio:{titulo:"Política de envio", atualizado:"01/12/2026", secoes:[
@@ -671,12 +677,14 @@ const BANNERS = [
 ];
 /* Produtos da loja. Para cada um: marca, cat, nome, tam, preco (número, ou null para "Consulte o valor"),
    cor (fundo da foto), foto e ficha (imagens da pasta img/), desc (descrição) e uso (como usar). */
+/*@@PRODUTOS@@*/
 const PRODUTOS = [
   {"id": "celimax-retinol-shot", "marca": "Celimax", "cat": "Séruns", "nome": "Retinol Shot – Sérum Firmador", "preco": null, "cor": "#f6e26e", "desc": "Sérum firmador e renovador da pele, com retinol 0,1%, complexo de 9 peptídeos e pantenol 1%.", "uso": "Aplique à noite, com a pele limpa e seca. Durante o dia, use protetor solar.", "foto": "img/celimax-retinol-shot.jpg", "ficha": "img/celimax-retinol-shot-ficha.jpg"},
   {"id": "numbuzin-no9", "marca": "Numbuzin", "cat": "Olhos", "nome": "Nº 9 NAD+ Retinol Volumetox Eye Cream", "tam": "10 ml", "preco": 129.9, "cor": "#a58bc9", "desc": "Creme para a área dos olhos com NAD+, retinol e 50 peptídeos.", "uso": "Aplique uma pequena quantidade na região dos olhos, de manhã e à noite, com leves batidinhas até a absorção.", "foto": "img/numbuzin-no9.jpg", "ficha": "img/numbuzin-no9-ficha.jpg"},
   {"id": "medicube-zero-pore-pad", "marca": "Medicube", "cat": "Tônicos", "nome": "Zero Pore Pad", "tam": "155 g · 70 pads", "preco": 149.9, "cor": "#f9f7f4", "desc": "Pads com AHA, BHA, pantenol, alantoína e hialuronato de sódio.", "foto": "img/medicube-zero-pore-pad.jpg", "ficha": "img/medicube-zero-pore-pad-ficha.jpg"},
   {"id": "celimax-retinal-shot-booster", "marca": "Celimax", "cat": "Séruns", "nome": "Retinal Shot – Tightening Booster", "tam": "15 ml", "preco": 139.9, "cor": "#ffffff", "desc": "Booster firmador com retinal 0,1%, pantenol 1% e Matrixyl 3000 3%.", "foto": "img/celimax-retinal-shot-booster.jpg"}
 ];
+/*@@FIM PRODUTOS@@*/
 /* ============================================================ */
 
 const ETAPAS = [
@@ -712,7 +720,7 @@ function frasco(p, s){
   const c = p.cor, st = "var(--brand)";
   return `<svg viewBox="0 0 100 100" width="${s}" height="${s}" aria-hidden="true"><rect x="38" y="10" width="24" height="14" rx="3" style="fill:${st}"/><rect x="42" y="24" width="16" height="10" fill="#efd3d8"/><rect x="26" y="34" width="48" height="62" rx="10" fill="${c||"#f6d3da"}" style="stroke:${st}" stroke-width="1.5"/><rect x="36" y="56" width="28" height="20" rx="2" fill="#fffafa" opacity=".85"/></svg>`;
 }
-const imagem = (p,s) => p.foto ? `<img src="${p.foto}" alt="${esc(p.nome)}" loading="lazy">` : frasco(p,s);
+const imagem = (p,s) => p.foto ? `<img src="${p.foto}" alt="${esc(p.nome)}" loading="lazy" decoding="async">` : frasco(p,s);
 
 /* ---------- vitrine ---------- */
 function renderChips(){
@@ -749,6 +757,15 @@ function renderReviews(){
   $("avaliacoes").hidden = !AVALIACOES.length;
   $("revs").innerHTML = AVALIACOES.map(r=>`<article class="rev"><h3>${esc(r.titulo)}</h3><p>${esc(r.texto)}</p><b>— ${esc(r.nome)}</b></article>`).join("");
 }
+const DESTINOS = {produtos:"#produtos", kits:"#kits", rotina:"#rotina", pele:"#pele", faq:"#faq", sobre:"#quemsomos"};
+function renderBannerText(){
+  const slides = [...$("slides").children], cls = ["solid","light","rose"];
+  BANNERS_TXT.slice(0,slides.length).forEach((b,i)=>{
+    const tx = slides[i].querySelector(".tx"); if(!tx || !b) return;
+    const tag = i===0 ? "h1" : "h2";
+    tx.innerHTML = `<span class="eyebrow">${esc(b.eyebrow||"")}</span><${tag}>${esc(b.titulo||"")}</${tag}><p>${esc(b.texto||"")}</p>${b.botao?`<a class="btn ${cls[i]||"solid"}" href="${DESTINOS[b.destino]||"#produtos"}">${esc(b.botao)}</a>`:""}`;
+  });
+}
 function renderBanners(){
   const slides = [...$("slides").children];
   BANNERS.forEach((b,i)=>{
@@ -768,6 +785,11 @@ function renderAbout(){
       <div class="acts"><a class="btn wa" data-wa="Olá! Gostaria de conhecer melhor a loja." href="#" target="_blank" rel="noopener">Falar com a loja</a></div></div>
     <div class="${a.foto?"pics":"pilares"}">${a.foto?`<img src="${esc(a.foto)}" alt="${esc(a.titulo)}">`:(a.pilares||[]).map(x=>`<div class="pilar"><b>${esc(x.t)}</b><span>${esc(x.d)}</span></div>`).join("")}</div>`;
   $("aboutBox").querySelectorAll("[data-wa]").forEach(el=>el.href=wa(el.dataset.wa));
+}
+function renderInsta(){
+  const u = "@"+LOJA.instagram; $("igUser").textContent = u; $("igBtn").href = `https://www.instagram.com/${LOJA.instagram}/`; $("igBtn").textContent = "Seguir "+u;
+  const fs = PRODUTOS.filter(p=>p.foto).slice(0,4); $("igStrip").innerHTML = fs.map(p=>`<img src="${p.foto}" alt="" loading="lazy" decoding="async">`).join("");
+  if(!fs.length) $("igStrip").hidden = true;
 }
 function renderCollage(){
   const fs = PRODUTOS.filter(p=>p.foto).slice(0,3);
@@ -831,8 +853,18 @@ function renderCart(){
 let toastTimer;
 function toast(t){ const e=$("toast"); e.textContent=t; e.hidden=false; clearTimeout(toastTimer); toastTimer=setTimeout(()=>e.hidden=true,1800); }
 function addItem(id){ cart[id]=(cart[id]||0)+1; renderCart(); toast("Adicionado ao pedido"); }
-function show(el){ closeAll(); $(el).hidden=false; $("scrim").hidden=false; }
-function closeAll(){ ["modal","drawer","menu"].forEach(i=>$(i).hidden=true); $("scrim").hidden=true; }
+let lastFocus = null;
+function show(el){ const ae=document.activeElement; closeAll(true); if(!lastFocus && ae && ae!==document.body) lastFocus=ae; $(el).hidden=false; $("scrim").hidden=false; }
+function closeAll(keep){ ["modal","drawer","menu"].forEach(i=>$(i).hidden=true); $("scrim").hidden=true; if(!keep && lastFocus){ try{ lastFocus.focus({preventScroll:true}); }catch(e){} lastFocus=null; } }
+function abertos(){ return ["modal","drawer","menu"].map($).find(e=>!e.hidden); }
+document.addEventListener("keydown", e=>{
+  if(e.key!=="Tab") return; const box=abertos(); if(!box) return;
+  const f=[...box.querySelectorAll('a[href],button:not([disabled]),input,select,textarea,[tabindex]:not([tabindex="-1"])')].filter(x=>x.offsetParent!==null);
+  if(!f.length) return; const first=f[0], last=f[f.length-1];
+  if(e.shiftKey && document.activeElement===first){ e.preventDefault(); last.focus(); }
+  else if(!e.shiftKey && document.activeElement===last){ e.preventDefault(); first.focus(); }
+  else if(!box.contains(document.activeElement)){ e.preventDefault(); first.focus(); }
+});
 function relacionados(p){ const o=PRODUTOS.filter(x=>x.id!==p.id); return [...o.filter(x=>x.cat!==p.cat),...o.filter(x=>x.cat===p.cat)].slice(0,3); }
 function openModal(id){
   const p = PRODUTOS.find(x=>x.id==id); if(!p) return;
@@ -858,16 +890,16 @@ function openModal(id){
       <a class="btn ghost" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(partilha)}">Compartilhar no WhatsApp</a>
       ${rel.length?`<div class="rel"><span class="label">Veja também</span><div class="relrow">${rel.map(r=>`<button data-open="${esc(r.id)}">${r.foto?`<img src="${r.foto}" alt="">`:"<i></i>"}<span>${esc(r.nome)}</span><b>${preco(r)}</b></button>`).join("")}</div></div>`:""}
     </div>`;
-  show("modal");
+  show("modal"); const x=$("modal").querySelector(".x"); if(x) x.focus({preventScroll:true});
 }
 function openPolicy(id){
   const pol = POLITICAS[id]; if(!pol) return;
-  closeAll();
+  const ae=document.activeElement; closeAll(true); if(!lastFocus && ae && ae!==document.body) lastFocus=ae;
   $("modal").className = "modal policy";
   $("modal").innerHTML = `<button class="x" data-close aria-label="Fechar">✕</button><div class="info"><h2>${esc(pol.titulo)}</h2><div class="upd">Atualizada em ${esc(pol.atualizado)}</div>`+
     pol.secoes.map(x=>`<h3>${esc(x.h)}</h3>${(x.p||[]).map(t=>`<p>${esc(t)}</p>`).join("")}${x.ol?`<ol>${x.ol.map(t=>`<li>${esc(t)}</li>`).join("")}</ol>`:""}`).join("")+
     `<a class="btn wa" style="margin-top:18px" target="_blank" rel="noopener" href="${wa("Olá! Tenho uma dúvida sobre a "+pol.titulo.toLowerCase()+".")}">Falar no WhatsApp</a></div>`;
-  $("modal").hidden=false; $("scrim").hidden=false; $("modal").scrollTop=0;
+  $("modal").hidden=false; $("scrim").hidden=false; $("modal").scrollTop=0; $("modal").querySelector(".x").focus({preventScroll:true});
 }
 function trocarFoto(t){
   const pic=$("pic"); pic.innerHTML=`<img src="${t.dataset.pic}" alt="">`; pic.dataset.ficha=t.dataset.contain||"";
@@ -951,7 +983,7 @@ renderChips(); renderGrid(); renderTiles(); renderSteps(); renderBrands(); rende
     const el=document.createElement("script"); el.type="application/ld+json"; el.textContent=JSON.stringify(data).replace(/</g,"\\u003c"); document.head.appendChild(el);
   }catch(e){}
 })();
-renderAbout(); renderCollage(); renderBanners(); renderKits(); renderFaq(); renderMenu(); renderCart(); slidesInit();
+renderAbout(); renderInsta(); renderCollage(); renderBannerText(); renderBanners(); renderKits(); renderFaq(); renderMenu(); renderCart(); slidesInit();
 </script>
 </body>
 </html>
