@@ -90,7 +90,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .hero{position:relative}
 .slides{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
 .slides::-webkit-scrollbar{display:none}
-.slide{flex:0 0 100%;scroll-snap-align:start;min-width:0;display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:28px;padding:48px max(56px,env(safe-area-inset-left,0px)) 56px;min-height:460px}
+.slide{flex:0 0 100%;scroll-snap-align:start;min-width:0;display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:28px;padding:48px max(56px,env(safe-area-inset-left,0px),calc((100% - 1240px)/2 + 16px)) 56px;min-height:460px}
 .slide .tx{max-width:560px;display:flex;flex-direction:column;gap:14px;align-items:flex-start}
 .slide h1,.slide h2{font-size:clamp(2rem,5.2vw,3.6rem);letter-spacing:-.02em;line-height:1.05}
 .slide p{margin:0;font-size:1.05rem;max-width:44ch}
@@ -371,6 +371,8 @@ main:focus{outline:0}
 .faq summary::after{content:"+";font-weight:400;font-size:1.5rem;line-height:1;color:var(--brandtxt)}
 .faq details[open] summary::after{content:"–"}
 .faq p{margin:0 0 18px;color:var(--muted);max-width:70ch;padding-inline:4px}
+/* tablet: categorias em 3 colunas, sem blocos gigantes */
+@media (min-width:600px) and (max-width:899px){.tiles{grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}}
 /* kit único em faixa larga (computador) */
 @media (min-width:900px){
   .kits.solo{grid-template-columns:1fr}
