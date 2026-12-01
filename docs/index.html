@@ -967,7 +967,7 @@ let lastFocus = null;
 function setBg(on){ document.querySelectorAll("main,header.top,footer,#announce,#dock,#orderbar,.skip").forEach(e=>{ e.inert = on; }); }
 function show(el){ const ae=document.activeElement; closeAll(true); if(!lastFocus && ae && ae!==document.body) lastFocus=ae; $(el).hidden=false; $("scrim").hidden=false; setBg(true); }
 function limparHash(){ try{ if(/^#produto-/.test(location.hash)) history.replaceState(null,"",location.pathname+location.search); }catch(e){} }
-function closeAll(keep){ if(!keep) limparHash(); ["modal","drawer","menu"].forEach(i=>$(i).hidden=true); $("scrim").hidden=true; if(!keep) setBg(false); if(!keep && lastFocus){ try{ lastFocus.focus({preventScroll:true}); }catch(e){} lastFocus=null; } }
+function closeAll(keep){ keep = keep===true; if(!keep) limparHash(); ["modal","drawer","menu"].forEach(i=>$(i).hidden=true); $("scrim").hidden=true; if(!keep) setBg(false); if(!keep && lastFocus){ try{ lastFocus.focus({preventScroll:true}); }catch(e){} lastFocus=null; } }
 function abertos(){ return ["modal","drawer","menu"].map($).find(e=>!e.hidden); }
 document.addEventListener("keydown", e=>{
   if(e.key!=="Tab") return; const box=abertos(); if(!box) return;
@@ -1076,7 +1076,7 @@ $("limpar").addEventListener("click",()=>{ const b=$("limpar"); if(!b.dataset.su
 $("send").addEventListener("click",()=>{ if($("send").getAttribute("aria-disabled")!=="true") toast("WhatsApp aberto. Envie a mensagem para a loja receber o seu pedido."); });
 $("openCart").onclick = $("barOpen").onclick = ()=>{ show("drawer"); $("closeCart").focus(); };
 $("openMenu").onclick = ()=>{ show("menu"); $("closeMenu").focus(); };
-$("closeCart").onclick = $("closeMenu").onclick = $("scrim").onclick = closeAll;
+$("closeCart").onclick = $("closeMenu").onclick = $("scrim").onclick = () => closeAll();
 $("toggleSearch").onclick = ()=>{ const b=$("searchbar"); b.hidden=!b.hidden; if(!b.hidden) $("search").focus(); };
 document.addEventListener("keydown", e=>{ if(e.key==="Escape") closeAll(); });
 $("ordem").addEventListener("change", e=>{ ordem=e.target.value; renderGrid(); });
